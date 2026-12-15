@@ -1,7 +1,7 @@
 # Common Risk Factors in Cryptocurrency, replicated, extended to 2026 and made tradable
 
 **Paper:** Liu, Yukun, Aleh Tsyvinski and Xi Wu (2022), "Common Risk Factors in Cryptocurrency," *Journal of Finance* 77(2), 1133-1177.
-**Versions compared:** the April 2019 working paper (sample 2014-2018, free on the Yale Cowles and NBER sites) and the November 2019 conference slides (sample to June 2019). The published Journal of Finance version, which runs the sample to July 2020, is paywalled: Wiley charges $16 for 48 hours of online reading, $27 for online access and $62 for a download. No free copy of it or its Internet Appendix is posted. This review therefore compares against the public 2019 versions and runs its own July 2020 window, without the published tables.
+**Versions compared:** the April 2019 working paper (sample 2014-2018, free on the Yale Cowles and NBER sites) and the November 2019 conference slides (sample to June 2019). The published Journal of Finance version, which runs the sample to July 2020, is paywalled: Wiley charges $16 for 48 hours of online reading, $27 for online access and $62 for a download, with no free copy of it or its Internet Appendix posted. This review therefore compares against the public 2019 versions and runs its own July 2020 window, without the published tables.
 **Data:** daily prices, market caps and volumes for every coin CoinGecko lists, live and dead (59,698 ids), from the CoinGecko API (https://www.coingecko.com/en/api). Exchange data: Binance spot and USD-M perpetuals (data.binance.vision), Kraken, Bitfinex and Coinbase public daily candles.
 
 ## The claim
@@ -150,7 +150,7 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 | 3-week momentum | 4.0% | 2.2% (1.72) | 1.1% (1.98) |
 | 4-week momentum | 4.6% | 1.9% (1.50) | 1.0% (1.90) |
 
-This confirms the slides' direction, with size insignificant and momentum significant on these exchanges, while the momentum returns come in at about half the slides' numbers to July 2020. Before mid-2020 the subset averages 43 coins a week.
+This confirms the slides' direction, with size insignificant and momentum significant on these exchanges, while the momentum returns come in at about half the slides' numbers to July 2020, with the subset averaging 43 coins a week before mid-2020.
 
 **The full-universe momentum results depend on cleaning.** Rule R3 removes prices that jump more than 5x and come back within 14 days. Most of these are vendor errors (one coin's price sat 100,000 times too low for nine days), but some may be real pump-and-dumps, and dropping those helps momentum.
 
