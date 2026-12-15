@@ -21,7 +21,7 @@ for k in WIN3:
 F = pd.read_parquet(f'{R}/main_last/factors_weekly.parquet')
 F = F[ret_end.reindex(F.index).values >= np.datetime64('2014-01-01')]
 F = F[ret_end.reindex(F.index).values <= np.datetime64('2026-11-30')]
-cum = (1 + F.fillna(0)).cumprod()
+cum = F.fillna(0).cumsum()        # long-short weeks can lose more than 100%, so sums, not compounding
 D['factors'] = {'dates': [str(d.date()) for d in ret_end.reindex(F.index)], **{c: [r4(v) for v in cum[c]] for c in ('CMKT', 'CSMB', 'CMOM')}}
 C = pd.read_csv(f'{R}/controls/controls.csv')
 DEL = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.04]
@@ -40,8 +40,8 @@ for c in ('r4_0', 'r2_0', 'MCAP'):
     for cost in ('fee_only', 'fee_10bp', 'fee_ar'):
         o = pd.read_parquet(f'{R}/tradable/{c}_{cost}_weekly.parquet')
         o = o[(ret_end.reindex(o.index).values >= np.datetime64('2020-08-01')) & (ret_end.reindex(o.index).values <= np.datetime64('2026-11-30'))]
-        D['tradable'].setdefault(c, {'dates': [str(d.date()) for d in ret_end.reindex(o.index)], 'gross': [r4(v) for v in (1 + o.ls_gross.fillna(0)).cumprod()]})
-        D['tradable'][c][cost] = [r4(v) for v in (1 + o.ls_net.fillna(0)).cumprod()]
+        D['tradable'].setdefault(c, {'dates': [str(d.date()) for d in ret_end.reindex(o.index)], 'gross': [r4(v) for v in o.ls_gross.fillna(0).cumsum()]})
+        D['tradable'][c][cost] = [r4(v) for v in o.ls_net.fillna(0).cumsum()]
 T = pd.read_csv(f'{R}/tradable/implementable.csv'); o = T[T.window == 'oos_2020aug_2026nov']
 D['tradableTable'] = [{'key': c, 'gross': r4(o[(o.strategy == c) & (o.costs == 'fee_only')].ls_gross_mean.iloc[0]), 'grossT': r4(o[(o.strategy == c) & (o.costs == 'fee_only')].ls_gross_t.iloc[0]),
                        'turnover': r4(o[(o.strategy == c) & (o.costs == 'fee_only')].turnover_total.iloc[0]), 'breakeven': r4(o[(o.strategy == c) & (o.costs == 'fee_only')].breakeven_cost_one_side.iloc[0]),

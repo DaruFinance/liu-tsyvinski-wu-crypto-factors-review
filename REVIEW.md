@@ -13,10 +13,10 @@ Take the stock-market signals that need only price, volume and market cap. Build
 | Question | Answer |
 |---|---|
 | Does the sample match? | Yes. Coin counts per year are within 14% of the paper (T1). |
-| Does the size premium replicate? | In sign and rough size, yes (-2.2% a week, t -2.30, vs -3.4%), but it disappears without 2017, above a $10M floor or with extreme returns capped. |
+| Does the size premium replicate? | In sign and rough size, yes (-2.0% a week, t -2.09, vs -3.4%), but it disappears without 2017, above a $10M floor or with extreme returns capped. |
 | Does 3-week momentum replicate? | Not at the paper's size: 1.7% a week (t 1.21) vs 4.1% (t 2.74), a gap of 1.7 standard errors. 2-week momentum does replicate (4.0%, t 2.62). |
 | Do the ten survive multiple testing in the paper's sample? | None does, under either BH-FDR or Romano-Wolf. |
-| Out of sample (Aug 2020-Nov 2026)? | Momentum survives at about a third of the paper's size, and the momentum factor earns 1.5% a week (t 3.38). Size cannot be judged in the full universe (the test only catches premiums above 8.5% a week), but small coins lose once extreme returns are capped. |
+| Out of sample (Aug 2020-Nov 2026)? | Size is gone: -0.2% a week (t -0.54), where the test would catch anything above 0.9%. Momentum survives at 30-70% of the paper's spreads, and the momentum factor earns 1.72% a week (t 3.93). |
 | Can you trade it? | Momentum mostly can: 4-week momentum nets 0.95% a week (t 1.81) after fees, a 10 bp half-spread and funding, while size earns nothing significant even before costs. |
 
 Momentum is a lasting effect in larger, tradable coins, where it does not depend on data cleaning, while the specific 3-week horizon is not special and size was a 2017 small-coin effect.
@@ -44,46 +44,46 @@ The method follows the paper exactly:
 
 | Strategy | Paper, 2014-2018 | Ours, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
 |---|---|---|---|---|
-| Size (market cap) | -3.4% (-2.56) | -2.2% (-2.30) | -1.8% (-2.38) | -3.2% (-1.07) |
-| Price | -3.9% (-2.42) | -3.7% (-1.72) | -2.6% (-1.57) | -1.0% (-1.32) |
-| Max daily price | -4.1% (-2.48) | -4.0% (-1.83) | -2.8% (-1.68) | -0.8% (-1.20) |
-| 1-week momentum | 2.7% (1.99) | 2.2% (1.41) | 2.1% (1.74) | 1.1% (1.95) |
-| 2-week momentum | 3.3% (2.44) | 4.0% (2.62) | 3.7% (3.08) | 1.0% (1.42) |
-| 3-week momentum | 4.1% (2.74) | 1.7% (1.21) | 1.8% (1.61) | 0.7% (0.97) |
-| 4-week momentum | 2.5% (2.00) | 2.3% (1.73) | 2.2% (2.04) | 1.4% (2.29) |
-| 1-to-4-week momentum | 2.3% (slides) | 0.9% (0.62) | 0.7% (0.60) | 1.3% (2.28) |
-| Dollar volume | -3.2% (-2.02) | -4.0% (-1.07) | -2.6% (-0.92) | 0.4% (1.00) |
-| Volatility of dollar volume | -3.0% (-2.27) | -0.6% (-0.31) | 0.0% (0.00) | 0.4% (1.03) |
+| Size (market cap) | -3.4% (-2.56) | -2.0% (-2.09) | -1.6% (-2.18) | -0.2% (-0.54) |
+| Price | -3.9% (-2.42) | -3.7% (-1.72) | -2.6% (-1.58) | -0.5% (-0.85) |
+| Max daily price | -4.1% (-2.48) | -4.0% (-1.83) | -2.8% (-1.68) | -0.4% (-0.60) |
+| 1-week momentum | 2.7% (1.99) | 2.2% (1.41) | 2.1% (1.74) | 1.4% (2.50) |
+| 2-week momentum | 3.3% (2.44) | 4.0% (2.62) | 3.7% (3.08) | 1.4% (2.03) |
+| 3-week momentum | 4.1% (2.74) | 1.7% (1.21) | 1.8% (1.61) | 1.2% (1.73) |
+| 4-week momentum | 2.5% (2.00) | 2.3% (1.73) | 2.2% (2.04) | 1.7% (2.94) |
+| 1-to-4-week momentum | 2.3% (slides) | 0.9% (0.62) | 0.7% (0.60) | 1.4% (2.46) |
+| Dollar volume | -3.2% (-2.02) | -3.9% (-1.05) | -2.5% (-0.90) | 0.5% (1.61) |
+| Volatility of dollar volume | -3.0% (-2.27) | -0.5% (-0.26) | 0.1% (0.05) | 0.7% (1.84) |
 
 **What replicates:**
-- **Price-level sorts:** the price and max daily price spreads come back at about the paper's size, but their t-stats fall below 2.
-- **Size:** the spread holds at -2.2% a week with t -2.30, against the paper's -3.4% and t -2.56.
+- **Price-level sorts:** the price and max daily price spreads come back at about the paper's size, with t-stats of -1.72 and -1.83.
+- **Size:** the spread holds at -2.0% a week with t -2.09, against the paper's -3.4% and t -2.56.
 
 **What doesn't:**
 - **3-week momentum,** the horizon the factor is built on, gives less than half the paper's spread.
-- **The two volume sorts** give t-stats of -1.07 and -0.31, against the paper's -2.02 and -2.27.
+- **The two volume sorts** give t-stats of -1.05 and -0.26, against the paper's -2.02 and -2.27.
 
 **T3. The three factors: weekly mean (t-stat)**
 
 | Factor | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 |
 |---|---|---|---|
 | CMKT | 1.2% (1.69) | 1.2% (2.11) | 0.6% (1.48) |
-| CSMB | 1.8% (2.03) | 1.4% (1.95) | 1.6% (0.98) |
-| CMOM | 1.8% (1.43) | 1.6% (1.65) | 1.5% (3.38) |
+| CSMB | 1.7% (1.91) | 1.3% (1.84) | -0.0% (-0.13) |
+| CMOM | 1.8% (1.43) | 1.6% (1.65) | 1.7% (3.93) |
 
 **T4. Alpha left after the three-factor model (t-stat)**
 
 | Strategy | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 |
 |---|---|---|---|
-| Size (market cap) | -0.7% (-1.27) | -0.7% (-1.56) | -0.2% (-0.87) |
-| 1-week momentum | 1.7% (1.19) | 1.7% (1.48) | 0.0% (-0.07) |
-| 2-week momentum | 2.5% (1.89) | 2.4% (2.30) | -0.7% (-1.38) |
-| 3-week momentum | 0.1% (0.13) | 0.4% (0.57) | -1.2% (-2.38) |
-| 4-week momentum | 1.5% (1.29) | 1.4% (1.51) | -0.1% (-0.17) |
+| Size (market cap) | -0.6% (-1.09) | -0.6% (-1.39) | -0.2% (-1.68) |
+| 1-week momentum | 1.6% (1.15) | 1.6% (1.45) | 0.2% (0.50) |
+| 2-week momentum | 2.5% (1.90) | 2.4% (2.32) | -0.5% (-0.94) |
+| 3-week momentum | 0.1% (0.13) | 0.4% (0.57) | -0.9% (-1.87) |
+| 4-week momentum | 1.5% (1.29) | 1.4% (1.51) | 0.0% (0.04) |
 
 The three-factor model leaves no significant alpha in 2014-2018, as the paper says. Two caveats apply:
-- **Much of that spanning is mechanical:** CSMB is itself a market-cap sort, and CMOM is itself a 3-week momentum sort, so each "explains" a strategy it overlaps with by construction. The size sort on CSMB has an R² of 0.67 in 2014-2018 and 0.99 after 2020.
-- **One alpha survives:** 2-week momentum keeps a significant alpha through July 2020 (2.4%, t 2.30).
+- **Much of that spanning is mechanical:** CSMB is itself a market-cap sort, and CMOM is itself a 3-week momentum sort, so each "explains" a strategy it overlaps with by construction. The size sort on CSMB has an R² of 0.67 in 2014-2018 and 0.90 after 2020.
+- **One alpha survives:** 2-week momentum keeps a significant alpha through July 2020 (2.4%, t 2.32).
 
 ## 2. Audit
 
@@ -95,7 +95,7 @@ The three-factor model leaves no significant alpha in 2014-2018, as the paper sa
 |---|---|---|---|---|
 | 2014-2018 | Size, 2-week momentum, return volatility | none | none | 0.09 |
 | 2014-Jul 2020 | Size, 2-week and 4-week momentum, return volatility | none | none | 0.13 |
-| Aug 2020-Nov 2026 | Coin age, 4-week and 1-to-4-week momentum, return volatility | Coin age | none | 0.24 |
+| Aug 2020-Nov 2026 | Coin age, 1-, 2-, 4-week and 1-to-4-week momentum, return volatility | Coin age, 4-week momentum | Coin age | 0.53 |
 
 The 26 sorts are the draft's 25 plus 1-to-4-week momentum from the slides. Romano-Wolf uses a 4-week block bootstrap with 5,000 draws.
 
@@ -105,7 +105,7 @@ The 26 sorts are the draft's 25 plus 1-to-4-week momentum from the slides. Roman
 
 | Strategy | Base | No 2017 | $10M floor | Equal weight | Terciles | Returns capped 1/99% | Dead coins -100% | No stablecoins |
 |---|---|---|---|---|---|---|---|---|
-| Size | -2.38 | -0.73 | 0.31 | -1.68 | -2.22 | -0.77 | -2.37 | -2.41 |
+| Size | -2.18 | -0.42 | 0.31 | -1.50 | -2.13 | -0.77 | -2.17 | -2.21 |
 | 2-week momentum | 3.08 | 2.53 | 3.30 | -1.11 | 3.04 | 3.18 | 3.08 | 3.11 |
 | 3-week momentum | 1.61 | 1.88 | 2.52 | -0.82 | 1.98 | 1.63 | 1.61 | 1.61 |
 | 4-week momentum | 2.04 | 2.72 | 2.89 | -1.36 | 2.53 | 2.23 | 2.04 | 1.87 |
@@ -114,25 +114,11 @@ The 26 sorts are the draft's 25 plus 1-to-4-week momentum from the slides. Roman
 - **Size:** three changes each remove it: dropping 2017, raising the floor to $10M or capping weekly returns at the 1st and 99th percentile. The paper caps every variable except returns, so a few huge weekly returns from micro-cap coins carry the small-coin quintile.
 - **Momentum:** it goes the other way, rising to t 2.89 for 4-week momentum with a $10M floor, and it reverses with equal weights, which fits the paper's own finding that momentum lives in coins above median size.
 
-**Dead coins barely matter.** Coins usually fall below the $1M floor long before their data stops. Counting a coin's last week as -100% instead of its last price changes no t-stat by more than 0.06.
+**Dead coins barely matter.** Coins usually fall below the $1M floor long before their data stops. Counting a coin's last week as -100% instead of its last price changes no t-stat by more than 0.10.
 
 **Points the paper does not state:**
 - **Dead-coin returns:** how it treats the week a coin disappears.
-- **Vendor errors:** whether it filters them. In CoinGecko's daily data, 0.8% of coin-days are absurd prints (a price of 2.9e152 dollars, or a market cap above Bitcoin's), which this review removes with four stated rules listed in the Data notes, because without a filter a handful of bad rows dominate the value-weighted portfolios.
-
-**The full-universe momentum results depend on cleaning.** Rule R3 removes prices that jump more than 5x and come back within 14 days. Most of these are vendor errors (one coin's price sat 100,000 times too low for nine days), but some may be real pump-and-dumps, and dropping those helps momentum.
-
-**T10. With and without rule R3: t-stats**
-
-| Strategy | 2014-Jul 2020, with / without | Aug 2020-Nov 2026, with / without | Tradable gross, with / without | Tradable net (fees + 10 bp), with / without |
-|---|---|---|---|---|
-| Size | -2.38 / -2.78 | -1.07 / -1.28 | 0.77 / 1.06 | 0.45% / 0.63% |
-| 2-week momentum | 3.08 / 1.97 | 1.42 / 0.25 | 2.24 / 2.08 | 0.80% / 0.75% |
-| 3-week momentum | 1.61 / 0.59 | 0.97 / 0.40 | 1.57 / 1.52 | 0.47% / 0.45% |
-| 4-week momentum | 2.04 / 1.61 | 2.29 / 1.06 | 2.39 / 2.36 | 0.95% / 0.94% |
-| 1-to-4-week momentum | 0.60 / 1.07 | 2.28 / 2.45 | 1.00 / 0.95 | 0.16% / 0.14% |
-
-Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 5 the rule changes almost nothing, since coins listed on major exchanges rarely carry these prints. Only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
+- **Vendor errors:** whether it filters them. In CoinGecko's daily data, 0.8% of coin-days are absurd prints (a price of 2.9e152 dollars, or a market cap above Bitcoin's), and a few coins change units overnight (one coin's price rose about 6,600 times in a day while its market cap stayed near $1.2M). This review removes them with five stated rules listed in the Data notes, because without a filter a handful of bad rows dominate the value-weighted portfolios.
 
 ## 3. Out of sample, August 2020-November 2026
 
@@ -142,16 +128,16 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 
 | Strategy | Base | $10M floor | Equal weight | Terciles | Returns capped 1/99% |
 |---|---|---|---|---|---|
-| Size | -1.07 | 2.03 | -1.20 | -0.99 | 4.81 |
-| 2-week momentum | 1.42 | 2.51 | -1.47 | 4.15 | 3.80 |
-| 3-week momentum | 0.97 | 2.56 | -1.50 | 3.16 | 3.54 |
-| 4-week momentum | 2.29 | 2.73 | -1.24 | 3.46 | 3.84 |
-| 1-to-4-week momentum | 2.28 | 2.51 | 0.44 | 3.26 | 3.56 |
+| Size | -0.54 | 2.00 | -2.78 | 0.02 | 4.80 |
+| 2-week momentum | 2.03 | 2.78 | -1.63 | 4.39 | 3.89 |
+| 3-week momentum | 1.73 | 2.92 | -1.93 | 3.54 | 3.63 |
+| 4-week momentum | 2.94 | 2.95 | -1.09 | 3.68 | 3.93 |
+| 1-to-4-week momentum | 2.46 | 2.57 | 2.53 | 3.33 | 3.56 |
 
 **Results on the new data:**
-- **Size:** no premium shows (t -1.07), although section 4 shows this test is too noisy to rule one out, and with extreme returns capped it reverses as big coins beat small ones (t 4.81).
-- **Momentum:** it holds across horizons, and with terciles or capped returns it is stronger than in the paper's own sample, with the momentum factor CMOM earning 1.5% a week (t 3.38).
-- **Coin age:** older coins beat younger ones by 1.4% a week (t 3.52), making age the only one of the 26 sorts that survives BH-FDR, although the paper found nothing for it.
+- **Size:** -0.2% a week (t -0.54) at base, and with extreme returns capped or above a $10M floor it reverses as big coins beat small ones (t 4.80 and 2.00).
+- **Momentum:** it holds across horizons, from 1.2% a week (3-week, t 1.73) to 1.7% (4-week, t 2.94), and with terciles or capped returns it is stronger than in the paper's own sample, with the momentum factor CMOM earning 1.72% a week (t 3.93).
+- **Coin age:** older coins beat younger ones by 1.4% a week (t 3.49), making age one of only two sorts to survive BH-FDR and the only one to survive Romano-Wolf, although the paper found nothing for it.
 
 **The authors' own exchange test.** The slides repeat the sorts using only coins with a USD pair on Kraken, Coinbase or Bitfinex. There, size is not significant and momentum is. This review rebuilds that test day by day from the three exchanges' own price histories, rather than from today's listings.
 
@@ -164,7 +150,21 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 | 3-week momentum | 4.0% | 2.2% (1.72) | 1.1% (1.98) |
 | 4-week momentum | 4.6% | 1.9% (1.50) | 1.0% (1.90) |
 
-This confirms the slides' direction: size is not significant on these exchanges, and momentum is. The momentum returns are about half the size reported in the slides, though. Before mid-2020 the subset averages 43 coins a week.
+This confirms the slides' direction, with size insignificant and momentum significant on these exchanges, while the momentum returns come in at about half the slides' numbers to July 2020. Before mid-2020 the subset averages 43 coins a week.
+
+**The full-universe momentum results depend on cleaning.** Rule R3 removes prices that jump more than 5x and come back within 14 days. Most of these are vendor errors (one coin's price sat 100,000 times too low for nine days), but some may be real pump-and-dumps, and dropping those helps momentum.
+
+**T10. With and without rule R3: t-stats**
+
+| Strategy | 2014-Jul 2020, with / without | Aug 2020-Nov 2026, with / without | Tradable gross, with / without | Tradable net (fees + 10 bp), with / without |
+|---|---|---|---|---|
+| Size | -2.18 / -2.63 | -0.54 / -1.54 | 0.77 / 1.06 | 0.45% / 0.63% |
+| 2-week momentum | 3.08 / 1.98 | 2.03 / 0.67 | 2.24 / 2.08 | 0.80% / 0.75% |
+| 3-week momentum | 1.61 / 0.61 | 1.73 / 0.98 | 1.57 / 1.52 | 0.47% / 0.45% |
+| 4-week momentum | 2.04 / 1.62 | 2.94 / 1.55 | 2.39 / 2.36 | 0.95% / 0.94% |
+| 1-to-4-week momentum | 0.60 / 1.07 | 2.46 / 2.49 | 1.00 / 0.95 | 0.16% / 0.14% |
+
+Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 5 the rule changes almost nothing, since coins listed on major exchanges rarely carry these prints. Only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
 
 ## 4. Could these tests have seen it?
 
@@ -174,33 +174,33 @@ A test that finds nothing is only informative if it could have found something. 
 
 | Universe | Sample | Coins a week | False positives (target 5%) | Caught at 1%/wk | 2%/wk | 3%/wk | 4%/wk |
 |---|---|---|---|---|---|---|---|
-| All coins | 2014-2018 | 251 | 3.4% | 18% | 43% | 68% | 91% |
-| All coins | 2014-Jul 2020 | 362 | 5.8% | 20% | 62% | 89% | 98% |
-| All coins | Aug 2020-Nov 2026 | 2,477 | 5.2% | 88% | 100% | 100% | 100% |
-| Tradable | 2014-Jul 2020 | 106 | 3.0% | 14% | 31% | 64% | 79% |
-| Tradable | Aug 2020-Nov 2026 | 487 | 5.0% | 81% | 100% | 100% | 100% |
+| All coins | 2014-2018 | 251 | 6.8% | 10% | 42% | 68% | 88% |
+| All coins | 2014-Jul 2020 | 362 | 6.0% | 19% | 61% | 87% | 98% |
+| All coins | Aug 2020-Nov 2026 | 2,476 | 5.2% | 92% | 100% | 100% | 100% |
+| Tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 82% |
+| Tradable | Aug 2020-Nov 2026 | 487 | 5.8% | 86% | 100% | 100% | 100% |
 
-False positives sit near 5%, so the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
+False positives sit between 3% and 7%, close enough to 5% that the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
 
-A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation matches that rule (0.94% computed vs about 1% simulated after 2020).
+A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation matches that rule within about 0.3 percentage points (0.91% computed vs 0.89% simulated after 2020).
 
 **T12. Smallest weekly premium each test catches 80% of the time**
 
 | Strategy | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 | Paper's spread |
 |---|---|---|---|---|
-| Size | 2.7% | 2.1% | 8.5% | -3.4% |
-| Price | 6.1% | 4.7% | 2.0% | -3.9% |
-| 1-week momentum | 4.4% | 3.4% | 1.6% | 2.7% |
-| 2-week momentum | 4.2% | 3.3% | 2.0% | 3.3% |
-| 3-week momentum | 4.0% | 3.2% | 2.1% | 4.1% |
-| 4-week momentum | 3.7% | 3.0% | 1.7% | 2.5% |
-| Dollar volume | 10.4% | 7.9% | 1.1% | -3.2% |
+| Size | 2.7% | 2.1% | 0.9% | -3.4% |
+| Price | 6.1% | 4.7% | 1.8% | -3.9% |
+| 1-week momentum | 4.4% | 3.4% | 1.5% | 2.7% |
+| 2-week momentum | 4.2% | 3.3% | 1.9% | 3.3% |
+| 3-week momentum | 4.0% | 3.2% | 1.9% | 4.1% |
+| 4-week momentum | 3.7% | 3.0% | 1.6% | 2.5% |
+| Dollar volume | 10.4% | 7.9% | 0.9% | -3.2% |
 
 **How each verdict reads against these thresholds:**
-- **Size, all coins after 2020:** the test could not have caught the paper's 3.4%, so "gone" is not established there. The evidence against size comes from the capped-return run (t +4.81, small coins lose) and from the tradable universe, where a premium above 1.2% a week would show and the estimate is 0.32%.
-- **Momentum after 2020:** the tests would catch about 2% a week, and the estimates of 0.7-1.4% rule out the paper's 2.5-4.1%. The effect is real and about a third of the published size.
+- **Size after 2020:** the test would catch any premium above 0.9% a week and finds -0.2%, so the paper's 3.4% is ruled out.
+- **Momentum after 2020:** 1-, 2- and 3-week momentum come in 2.4 to 4.2 standard errors below the paper's spreads, so those are ruled out at the published size; 4-week momentum is 1.4 standard errors below and could still match the paper's 2.5%.
 - **Price and the two volume sorts in the paper's sample:** these tests need 4-10% premiums to be reliable, so failing to replicate them says little either way.
-- **Tradable coins before 2020:** even a 4% premium is caught only 79% of the time, and no claim in this review rests on that window.
+- **Tradable coins before 2020:** even a 4% premium is caught only 82% of the time, and no claim in this review rests on that window.
 
 ## 5. The one change: trade only what was tradable
 
@@ -212,8 +212,8 @@ Of the 1,797 coins (stablecoins excluded) in the 2018 $1M universe, only 208 eve
 - **Costs:** assumed base-tier taker fees, held constant (Binance 0.10% spot and 0.05% perp, Bitfinex 0.20%, Kraken 0.26%, Coinbase 0.50%), plus a half-spread.
 
 **The spread assumption:**
-- **Measured:** spreads taken from Binance perp trades (75 coin-months in 2021, 2023 and 2025) have a median half-spread of 1.1 bp.
-- **Estimated:** an estimator built from daily high/low/close candles puts the same coins at a median of 101 bp, so the daily-candle estimate overstates the cost of liquid coins about 90 times.
+- **Measured:** spreads taken from Binance perp trades (75 coin-months in 2021, 2023 and 2025) have a median half-spread of 1.4 bp and a maximum of 7.1 bp.
+- **Estimated:** an estimator built from daily high/low/close candles puts the same coins at a median of 101 bp, so the daily-candle estimate overstates the cost of liquid coins about 70 times.
 - **Used here:** the review uses 10 bp and also reports fees only and the daily-candle estimate, to bracket the cost.
 
 The short leg needs perps, and Binance's started in September 2019, so the tradable long-short test covers August 2020 to November 2026, with about 97 coins in the long leg each week.
@@ -240,11 +240,11 @@ The short leg needs perps, and Binance's started in September 2019, so the trada
 
 | Factor | Paper construction | Tradable, gross | Tradable, net of costs |
 |---|---|---|---|
-| CSMB | 1.61% (0.98, 0.39) | 0.22% (0.55, 0.22) | 0.37% (0.93, 0.37) |
-| CMOM | 1.54% (3.38, 1.34) | 0.99% (2.27, 0.90) | 0.74% (1.71, 0.68) |
+| CSMB | -0.04% (-0.13, -0.05) | 0.22% (0.55, 0.22) | 0.37% (0.93, 0.37) |
+| CMOM | 1.72% (3.93, 1.56) | 0.99% (2.27, 0.90) | 0.74% (1.71, 0.68) |
 | CMKT | 0.63% (1.48, 0.59) | 0.66% (1.55, 0.61) | |
 
-About a third of the paper-style momentum factor is lost to the tradable filter. Costs take a quarter of what is left. The weekly tradable factor series is published with this review.
+About 40% of the paper-style momentum factor is lost to the tradable filter. Costs take a quarter of what is left. The weekly tradable factor series is published with this review.
 
 ## Data notes
 
@@ -254,7 +254,8 @@ About a third of the paper-style momentum factor is lost to the tradable filter.
   1. A market cap above Bitcoin's is set missing (34 coin-days).
   2. A day where price and market cap move more than 10x apart is set missing (5,924 coin-days).
   3. A price more than 5x away from the last valid price that comes back within 1.5x inside 14 days is set missing for the excursion (207,811 coin-days).
-  4. A weekly return is unusable if price and market cap moved more than 10x apart, or the price moved more than 100x with no market cap (426 coin-weeks in the universe).
+  4. A weekly return is unusable if price and market cap moved more than 10x apart, or the price moved more than 100x with no market cap.
+  5. A weekly gain above 100x is treated as a data break, not a return (price and market cap jumping together by hundreds of times overnight and staying there). Rules 4 and 5 together remove 476 coin-weeks in the universe.
 - **Matching exchange tickers to CoinGecko:** a candidate coin must have the same symbol and a price within 5% (median) over at least 10 common days; the longest common history wins, with matched pairs covering 98-99.7% of each exchange's USD volume.
 - **Not point in time:** the stablecoin list (CoinGecko's current category plus a price rule) and the base-tier fee schedules.
 
