@@ -4,7 +4,7 @@ Writes CSVs + one markdown report to results/<tag>/."""
 import os, sys, numpy as np, pandas as pd
 from analysis import *
 
-P = '/mnt/f/ltw_2022/panel'
+P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
 DELIST = sys.argv[1] if len(sys.argv) > 1 else 'last'
 TAG = sys.argv[2] if len(sys.argv) > 2 else f'main_{DELIST}'
 R = f'/home/daru/research_reviews/ltw_2022/results/{TAG}'; os.makedirs(R, exist_ok=True)

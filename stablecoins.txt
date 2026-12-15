@@ -118,6 +118,7 @@ celo-kenyan-shilling
 celo-real-creal
 celo-south-african-rand
 cghs
+chai
 chain-key-usdc
 chain-key-usdt
 chilean-peso
@@ -172,6 +173,7 @@ esui-dollar
 ethena-usde
 etherfi-liquid-reserve
 etherfuse-gilts
+etherfuse-ustry
 ethos-reserve-note
 eurite
 euro-coin
@@ -223,6 +225,7 @@ grovex-bridged-usdt-grx-chain
 gusd
 gyen
 gyroscope-gyd
+harmony-horizon-bridged-dai-harmony-shard-0
 hashkey-bridged-usdt-hashkey
 hastra-auto
 hastra-prime
@@ -638,6 +641,7 @@ verified-usd-foundation-usdv
 vesper-vdollar
 vesta-stable
 veusd
+virtual-usd
 virtue-usd
 vnx-british-pound
 vnx-swiss-franc

@@ -10,9 +10,10 @@ Break-even cost = gross mean / mean turnover (the one-side cost per unit traded 
 import sys, os, numpy as np, pandas as pd
 from analysis import groups, tstat, nw_t
 
-P = '/mnt/f/ltw_2022/panel'
+P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
 GOOD = {'MCAP': 1, 'PRC': 1, 'MAXDPRC': 1, 'PRCVOL': 1, 'STDPRCVOL': 1, 'r1_0': 5, 'r2_0': 5, 'r3_0': 5, 'r4_0': 5, 'r4_1': 5}
 PERP_FEE = .0005
+COSTS = os.environ.get('LTW_COSTS', 'fee_10bp')     # fee_only | fee_10bp | fee_ar (Abdi-Ranaldo from daily bars: an upper bound)
 
 
 def leg_weights(s, mask):
@@ -34,8 +35,9 @@ def run(w, tr, char, n=5, cuts=None, uni='tradable'):
     if uni == 'tradable': s = s[s.tradable]
     s = s[s.groupby('t')[char].transform('size') >= n].copy()
     s['g'] = s.groupby('t')[char].transform(lambda v: groups(v, n, cuts))
-    s['cost_spot'] = s.fee.fillna(.0026) + s.half_spread.fillna(s.half_spread.median())
-    s['cost_perp'] = PERP_FEE + s.half_spread.fillna(s.half_spread.median())
+    hs = {'fee_only': 0.0, 'fee_10bp': .0010, 'fee_ar': s.half_spread.fillna(s.half_spread.median())}[COSTS]
+    s['cost_spot'] = s.fee.fillna(.0026) + hs
+    s['cost_perp'] = PERP_FEE + hs
     s['xr'] = s.ret - s.rf_next
     good = GOOD.get(char, n); bad = 1 if good == n else n
     L = s[s.g == good]; S = s[s.g == bad]
@@ -60,7 +62,7 @@ def run(w, tr, char, n=5, cuts=None, uni='tradable'):
     out['short_leg'] = np.where(has_short, 'perp_quintile', np.where(btc_ok, 'btc_perp', 'none'))
     sr = short_r.reindex(idx).where(has_short, b.ret.reindex(idx))
     fu = fund.reindex(idx).where(has_short, b.funding_next.reindex(idx).fillna(0))
-    cs = cost_s.reindex(idx).where(has_short, 2 * (PERP_FEE + .0001))     # BTC perp hedge rebalanced fully each week (upper bound)
+    cs = cost_s.reindex(idx).where(has_short, 2 * PERP_FEE)     # BTC perp hedge rebalanced fully each week (upper bound)
     out['ls_gross'] = np.where(out.short_leg != 'none', long_g + s.groupby('t').rf_next.first().reindex(idx) - sr, np.nan)
     out['ls_net'] = out.ls_gross + fu - cost_l.reindex(idx).fillna(0) - cs
     out['turnover_total'] = out.turnover_long + np.where(has_short, to_s.reindex(idx), 2.0)
@@ -76,16 +78,20 @@ def summary(o, col):
 if __name__ == '__main__':
     from replicate_windows import WINDOWS, window
     w = pd.read_parquet(f'{P}/weekly_last.parquet'); tr = pd.read_parquet(f'{P}/tradable.parquet')
-    R = '/home/daru/research_reviews/ltw_2022/results/tradable'; os.makedirs(R, exist_ok=True)
+    R = os.environ.get('LTW_TRAD_OUT', '/home/daru/research_reviews/ltw_2022/results/tradable'); os.makedirs(R, exist_ok=True)
     rows = []
-    for c in GOOD:
-        o = run(w, tr, c); o.to_parquet(f'{R}/{c}_weekly.parquet')
-        for name, (a, b_) in WINDOWS.items():
-            x = window(o, a, b_)
-            if not len(x): continue
-            r = {'strategy': c, 'window': name, 'avg_long_coins': x.n_long.mean(), 'share_weeks_perp_short': (x.short_leg == 'perp_quintile').mean()}
-            for col in ('long_gross', 'long_net', 'long_minus_btc_gross', 'ls_gross', 'ls_net'):
-                sm = summary(x, col); r[f'{col}_mean'] = sm['mean']; r[f'{col}_t'] = sm['t']
-            r['turnover_total'] = x.turnover_total.mean(); r['breakeven_cost_one_side'] = r['ls_gross_mean'] / r['turnover_total'] if r['turnover_total'] else np.nan
-            rows.append(r)
+    for costs in ('fee_only', 'fee_10bp', 'fee_ar'):
+        COSTS = costs
+        for c in GOOD:
+            o = run(w, tr, c); o.to_parquet(f'{R}/{c}_{costs}_weekly.parquet')
+            for name, (a, b_) in WINDOWS.items():
+                x = window(o, a, b_)
+                if not len(x): continue
+                r = {'strategy': c, 'window': name, 'costs': costs, 'avg_long_coins': x.n_long.mean(),
+                     'share_weeks_perp_short': (x.short_leg == 'perp_quintile').mean()}
+                for col in ('long_gross', 'long_net', 'long_minus_btc_gross', 'ls_gross', 'ls_net'):
+                    sm = summary(x, col); r[f'{col}_mean'] = sm['mean']; r[f'{col}_t'] = sm['t']
+                r['turnover_total'] = x.turnover_total.mean()
+                r['breakeven_cost_one_side'] = r['ls_gross_mean'] / r['turnover_total'] if r['turnover_total'] else np.nan
+                rows.append(r)
     T = pd.DataFrame(rows); T.to_csv(f'{R}/implementable.csv', index=False); print(T.round(4).to_string())

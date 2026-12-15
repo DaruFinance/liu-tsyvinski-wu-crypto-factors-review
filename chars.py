@@ -6,9 +6,9 @@ Output: panel/weekly.parquet (one row per coin-week: chars at formation week t, 
 
 Everything at formation week t uses data up to the last day of week t only.
 """
-import numpy as np, pandas as pd, sys
+import numpy as np, pandas as pd, sys, os
 
-P = '/mnt/f/ltw_2022/panel'
+P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
 MIN_REG_DAYS = 60          # daily obs needed in the 365-day window for BETA / IDIOVOL / DELAY (not stated in paper)
 
 
