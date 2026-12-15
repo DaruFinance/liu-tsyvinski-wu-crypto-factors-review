@@ -1,25 +1,25 @@
 # Common Risk Factors in Cryptocurrency, replicated, extended to 2026 and made tradable
 
 **Paper:** Liu, Yukun, Aleh Tsyvinski and Xi Wu (2022), "Common Risk Factors in Cryptocurrency," *Journal of Finance* 77(2), 1133-1177.
-**Versions compared:** the April 2019 working paper (sample 2014-2018, free on the Yale Cowles and NBER sites) and the November 2019 conference slides (sample to June 2019). The published Journal of Finance version, which runs the sample to July 2020, is paywalled: Wiley charges $16 for 48 hours of online reading, $27 for online access and $62 for a download, with no free copy of it or its Internet Appendix posted. This review therefore compares against the public 2019 versions and runs its own July 2020 window, without the published tables.
+**Versions compared:** the April 2019 working paper (sample 2014-2018, free on the Yale Cowles site) and the November 2019 conference slides (sample to June 2019). The published Journal of Finance version, which uses a longer sample, is paywalled: Wiley charges $16 for 48 hours of online reading, $27 for online access and $62 for a download, with no free copy of it or its Internet Appendix posted. This review therefore compares against the public 2019 versions and also runs a longer window to July 2020, without the published tables.
 **Data:** daily prices, market caps and volumes for every coin CoinGecko lists, live and dead (59,698 ids), from the CoinGecko API (https://www.coingecko.com/en/api). Exchange data: Binance spot and USD-M perpetuals (data.binance.vision), Kraken, Bitfinex and Coinbase public daily candles.
 
 ## The claim
 
-Take the stock-market signals that need only price, volume and market cap. Build their crypto versions and sort all coins above $1M market cap into weekly quintiles. About ten signals give long-short returns of 2-4% a week. Three factors explain all of them: the crypto market (CMKT), size (CSMB, small minus big) and 3-week momentum (CMOM, winners minus losers).
+Take the stock-market signals that need only price, volume and market cap. Build their crypto versions and sort all coins above $1M market cap into weekly quintiles. Nine of 25 signals (ten in the slides, which add 1-to-4-week momentum) give long-short returns of 2-4% a week. Three factors explain all of them: the crypto market (CMKT), size (CSMB, small minus big) and 3-week momentum (CMOM, winners minus losers).
 
 ## Verdict
 
 | Question | Answer |
 |---|---|
 | Does the sample match? | Yes. Coin counts per year are within 14% of the paper (T1). |
-| Does the size premium replicate? | In sign and rough size, yes (-2.0% a week, t -2.09, vs -3.4%), but it disappears without 2017, above a $10M floor or with extreme returns capped. |
-| Does 3-week momentum replicate? | Not at the paper's size: 1.7% a week (t 1.21) vs 4.1% (t 2.74), a gap of 1.7 standard errors. 2-week momentum does replicate (4.0%, t 2.62). |
+| Does the size premium replicate? | In sign and rough size, yes (-2.0% a week in 2014-2018, t -2.09, vs -3.4%). In the window to July 2020 it loses significance without 2017, above a $10M floor, with equal weights or with extreme returns capped. |
+| Does 3-week momentum replicate? | Not at the paper's size: 1.7% a week (t 1.21) vs 4.1% (t 2.74), a gap of 1.7 of this review's standard errors (1.1 counting the paper's own error too). 2-week momentum does replicate (4.0%, t 2.62). |
 | Do the ten survive multiple testing in the paper's sample? | None does, under either BH-FDR or Romano-Wolf. |
 | Out of sample (Aug 2020-Nov 2026)? | Size is gone: -0.2% a week (t -0.54), where the test would catch anything above 0.9%. Momentum survives at 30-70% of the paper's spreads, and the momentum factor earns 1.72% a week (t 3.93). |
-| Can you trade it? | Momentum mostly can: 4-week momentum nets 0.95% a week (t 1.81) after fees, a 10 bp half-spread and funding, while size earns nothing significant even before costs. |
+| Can you trade it? | Only marginally: 4-week momentum nets 0.95% a week after fees, a 10 bp half-spread and funding, but at t 1.81 that is not significant at 5%; on fees alone it is (t 2.22). Size earns nothing significant even before costs. |
 
-Momentum is a lasting effect in larger, tradable coins, where it does not depend on data cleaning, while the specific 3-week horizon is not special and size was a 2017 small-coin effect.
+Momentum is a lasting effect in larger, tradable coins, where it does not depend on data cleaning, though after realistic costs its significance is borderline; the specific 3-week horizon is not special, and size was a 2017 small-coin effect.
 
 ## 1. Replication on the paper's sample
 
@@ -56,11 +56,12 @@ The method follows the paper exactly:
 | Volatility of dollar volume | -3.0% (-2.27) | -0.5% (-0.26) | 0.1% (0.05) | 0.7% (1.84) |
 
 **What replicates:**
-- **Price-level sorts:** the price and max daily price spreads come back at about the paper's size, with t-stats of -1.72 and -1.83.
 - **Size:** the spread holds at -2.0% a week with t -2.09, against the paper's -3.4% and t -2.56.
+- **2-week momentum:** 4.0% a week (t 2.62) against the paper's 3.3%.
 
-**What doesn't:**
+**What doesn't, or can't be told:**
 - **3-week momentum,** the horizon the factor is built on, gives less than half the paper's spread.
+- **Price-level sorts:** the price and max daily price spreads come back at about the paper's size, but with t-stats of -1.72 and -1.83 they are not significant, and section 4 shows these tests need about a 6% premium to be reliable.
 - **The two volume sorts** give t-stats of -1.05 and -0.26, against the paper's -2.02 and -2.27.
 
 **T3. The three factors: weekly mean (t-stat)**
@@ -87,7 +88,7 @@ The three-factor model leaves no significant alpha in 2014-2018, as the paper sa
 
 ## 2. Audit
 
-**The 3-week horizon was chosen in sample.** The working paper says CMOM uses 3-week momentum "because it generates the largest long-short spread in the data," a pick made from eight horizons. With that search counted, the Deflated Sharpe Ratio gives a 0.09 probability that 3-week momentum is real in 2014-2018 and 0.13 to July 2020.
+**The 3-week horizon was chosen in sample.** The working paper says CMOM uses 3-week momentum "because it generates the largest long-short spread in the data," a pick made from eight horizons. With that search counted, the Deflated Sharpe Ratio, the probability that 3-week momentum's Sharpe ratio beats the best of eight horizons with no skill, is 0.09 in 2014-2018 and 0.13 to July 2020.
 
 **T6. After correcting for the number of tests (26 sorts)**
 
@@ -111,14 +112,14 @@ The 26 sorts are the draft's 25 plus 1-to-4-week momentum from the slides. Roman
 | 4-week momentum | 2.04 | 2.72 | 2.89 | -1.36 | 2.53 | 2.23 | 2.04 | 1.87 |
 
 **What the checks show:**
-- **Size:** three changes each remove it: dropping 2017, raising the floor to $10M or capping weekly returns at the 1st and 99th percentile. The paper caps every variable except returns, so a few huge weekly returns from micro-cap coins carry the small-coin quintile.
+- **Size:** four changes each remove its significance: dropping 2017, raising the floor to $10M, equal weights (t -1.50) or capping weekly returns at the 1st and 99th percentile. The paper caps every variable except returns, so a few huge weekly returns from micro-cap coins carry the small-coin quintile.
 - **Momentum:** it goes the other way, rising to t 2.89 for 4-week momentum with a $10M floor, and it reverses with equal weights, which fits the paper's own finding that momentum lives in coins above median size.
 
 **Dead coins barely matter.** Coins usually fall below the $1M floor long before their data stops. Counting a coin's last week as -100% instead of its last price changes no t-stat by more than 0.10.
 
 **Points the paper does not state:**
 - **Dead-coin returns:** how it treats the week a coin disappears.
-- **Vendor errors:** whether it filters them. In CoinGecko's daily data, 0.8% of coin-days are absurd prints (a price of 2.9e152 dollars, or a market cap above Bitcoin's), and a few coins change units overnight (one coin's price rose about 6,600 times in a day while its market cap stayed near $1.2M). This review removes them with five stated rules listed in the Data notes, because without a filter a handful of bad rows dominate the value-weighted portfolios.
+- **Vendor errors:** whether it filters them. The filter used here removes 0.8% of CoinGecko's coin-days, most of them price spikes that reverse within two weeks; the clearest cases are absurd prints (a price of 2.9e152 dollars, or a market cap above Bitcoin's) and coins that change units overnight (one coin's price rose about 6,700 times in a day while its market cap stayed near $1.2M). This review removes them with five stated rules listed in the Data notes, because without a filter a handful of bad rows dominate the value-weighted portfolios.
 
 ## 3. Out of sample, August 2020-November 2026
 
@@ -139,22 +140,23 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 - **Momentum:** it holds across horizons, from 1.2% a week (3-week, t 1.73) to 1.7% (4-week, t 2.94), and with terciles or capped returns it is stronger than in the paper's own sample, with the momentum factor CMOM earning 1.72% a week (t 3.93).
 - **Coin age:** older coins beat younger ones by 1.4% a week (t 3.49), making age one of only two sorts to survive BH-FDR and the only one to survive Romano-Wolf, although the paper found nothing for it.
 
-**The authors' own exchange test.** The slides repeat the sorts using only coins with a USD pair on Kraken, Coinbase or Bitfinex. There, size is not significant and momentum is. This review rebuilds that test day by day from the three exchanges' own price histories, rather than from today's listings.
+**The authors' own exchange test.** The slides repeat the sorts using only coins with a USD pair on Kraken, Coinbase or Bitfinex. There, size is not significant and momentum is. This review rebuilds that test point in time, keeping a coin only in weeks when one of the three exchanges' own daily history shows it trading against USD.
 
 **T5. Coins with a USD pair on Kraken, Coinbase or Bitfinex that day**
 
 | Strategy | Authors (slides, to Jun 2019) | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
 |---|---|---|---|
 | Size | -2.2% | -1.3% (-0.61) | -0.3% (-0.86) |
+| 1-week momentum | 6.1% | 1.4% (0.92) | 0.7% (1.57) |
 | 2-week momentum | 5.3% | 2.7% (2.30) | 1.2% (2.39) |
 | 3-week momentum | 4.0% | 2.2% (1.72) | 1.1% (1.98) |
 | 4-week momentum | 4.6% | 1.9% (1.50) | 1.0% (1.90) |
 
-This confirms the slides' direction, with size insignificant and momentum significant on these exchanges, while the momentum returns come in at about half the slides' numbers to July 2020, with the subset averaging 43 coins a week before mid-2020.
+Size is insignificant here too, as in the slides, but only 2-week momentum is significant to July 2020 (t 2.30), with momentum returns at a quarter to just over half of the slides' numbers, and the subset averages only 43 coins a week before mid-2020, fewer than the 106-coin tradable universe in T11, where even a 4% premium is caught only 82% of the time.
 
 **The full-universe momentum results depend on cleaning.** Rule R3 removes prices that jump more than 5x and come back within 14 days. Most of these are vendor errors (one coin's price sat 100,000 times too low for nine days), but some may be real pump-and-dumps, and dropping those helps momentum.
 
-**T10. With and without rule R3: t-stats**
+**T10. With and without rule R3 (t-stats, except the last column, which is the net weekly return)**
 
 | Strategy | 2014-Jul 2020, with / without | Aug 2020-Nov 2026, with / without | Tradable gross, with / without | Tradable net (fees + 10 bp), with / without |
 |---|---|---|---|---|
@@ -164,7 +166,7 @@ This confirms the slides' direction, with size insignificant and momentum signif
 | 4-week momentum | 2.04 / 1.62 | 2.94 / 1.55 | 2.39 / 2.36 | 0.95% / 0.94% |
 | 1-to-4-week momentum | 0.60 / 1.07 | 2.46 / 2.49 | 1.00 / 0.95 | 0.16% / 0.14% |
 
-Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 5 the rule changes almost nothing, since coins listed on major exchanges rarely carry these prints. Only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
+Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 5 the rule barely moves momentum, since coins listed on major exchanges rarely carry these prints, though size's net return rises from 0.45% to 0.63%. After 2020, only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
 
 ## 4. Could these tests have seen it?
 
@@ -180,9 +182,9 @@ A test that finds nothing is only informative if it could have found something. 
 | Tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 82% |
 | Tradable | Aug 2020-Nov 2026 | 487 | 5.8% | 86% | 100% | 100% | 100% |
 
-False positives sit between 3% and 7%, close enough to 5% that the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
+False positives sit between 3% and 7%, close to 5% given that 500 runs carry a sampling error of about 1 percentage point, so the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
 
-A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation matches that rule within about 0.3 percentage points (0.91% computed vs 0.89% simulated after 2020).
+A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation, read off the planted-premium grid by linear interpolation, matches that rule within 0.6 percentage points in every full-universe window (0.91% by the rule vs 0.89% simulated after 2020).
 
 **T12. Smallest weekly premium each test catches 80% of the time**
 
@@ -208,15 +210,15 @@ Of the 1,797 coins (stablecoins excluded) in the 2018 $1M universe, only 208 eve
 
 **How the trade works:**
 - **Long leg:** spot.
-- **Short leg:** Binance USD-M perpetuals, only where one existed that day; perps paid or earned funding.
+- **Short leg:** Binance USD-M perpetuals, only where one existed that day, paying or earning funding; in a week with no shortable coin in the bad quintile the short is the Bitcoin perp, and before that perp existed the long-short is not computed.
 - **Costs:** assumed base-tier taker fees, held constant (Binance 0.10% spot and 0.05% perp, Bitfinex 0.20%, Kraken 0.26%, Coinbase 0.50%), plus a half-spread.
 
 **The spread assumption:**
-- **Measured:** spreads taken from Binance perp trades (75 coin-months in 2021, 2023 and 2025) have a median half-spread of 1.4 bp and a maximum of 7.1 bp.
-- **Estimated:** an estimator built from daily high/low/close candles puts the same coins at a median of 101 bp, so the daily-candle estimate overstates the cost of liquid coins about 70 times.
-- **Used here:** the review uses 10 bp and also reports fees only and the daily-candle estimate, to bracket the cost.
+- **Measured:** spreads estimated from Binance perp trades, as the price change when the aggressor side switches within a second (75 coin-months covering 63 coins in June 2021, 2023 and 2025, each read from the first block of about a million trades in the month's file, hours for liquid coins and days for thin ones), have a median half-spread of 1.4 bp and a maximum of 7.1 bp.
+- **Estimated:** an estimator built from daily high/low/close candles puts 73 of those 75 samples at a median of 101 bp, about 70 times the trade-based figure.
+- **Used here:** 10 bp, applied to both legs, with fees only and the daily-candle estimate reported beside it. The check covers perpetuals only; spot altcoins on Kraken, Coinbase and Bitfinex usually trade wider, so 10 bp may be light for the long leg, which the break-even cost lets a reader judge.
 
-The short leg needs perps, and Binance's started in September 2019, so the tradable long-short test covers August 2020 to November 2026, with about 97 coins in the long leg each week.
+Binance's perps started in September 2019, so before mid-2020 a perp short in the bad quintile existed in only 10-16% of weeks (weeks shorting the Bitcoin perp instead are not counted). The tradable long-short test is therefore reported for the new-data window, August 2020 to November 2026, where a perp short existed in every week and the long leg held about 97 coins.
 
 **T8. Tradable universe, Aug 2020-Nov 2026, weekly**
 
@@ -232,7 +234,7 @@ The short leg needs perps, and Binance's started in September 2019, so the trada
 **Reading T8:**
 - **Funding:** net can exceed gross for size because the perp shorts earned funding.
 - **Break-even cost:** the cost per unit traded, one side, that would wipe out the gross return.
-- **Momentum survives costs:** 2-week and 4-week momentum break even at 0.44% and 0.58% per side, well above realistic costs.
+- **Momentum survives costs, narrowly:** 2-week and 4-week momentum break even at 0.44% and 0.58% per side, above realistic costs, but their net returns at fees plus 10 bp have t-stats of 1.50 and 1.81, short of 5% significance.
 - **1-week momentum doesn't:** it turns over 3.5 times a week and breaks even at 0.06%.
 - **Size** earns 0.32% a week before costs (t 0.77), leaving nothing to trade.
 
@@ -244,13 +246,13 @@ The short leg needs perps, and Binance's started in September 2019, so the trada
 | CMOM | 1.72% (3.93, 1.56) | 0.99% (2.27, 0.90) | 0.74% (1.71, 0.68) |
 | CMKT | 0.63% (1.48, 0.59) | 0.66% (1.55, 0.61) | |
 
-About 40% of the paper-style momentum factor is lost to the tradable filter. Costs take a quarter of what is left. The weekly tradable factor series is published with this review.
+About 40% of the paper-style momentum factor is lost to the tradable filter, and costs take a quarter of what is left, leaving a net factor at t 1.71.
 
 ## Data notes
 
-- **Coverage:** 59,698 CoinGecko ids (20,828 active, 38,870 inactive). 53,242 returned price history. Four ids could not be queried because of characters in the id.
+- **Coverage:** 59,698 CoinGecko ids (20,828 active, 38,870 inactive). 53,255 returned price history (53,242 with a usable daily point). Four ids could not be queried because of characters in the id.
 - **Timing:** CoinGecko's 00:00 UTC point is used as the previous day's close.
-- **Vendor-error filter**, applied before anything else:
+- **Vendor-error filter**, applied before anything else (rules 1, 3 and 2 in that order on daily data, then 4 and 5 on weekly returns):
   1. A market cap above Bitcoin's is set missing (34 coin-days).
   2. A day where price and market cap move more than 10x apart is set missing (5,924 coin-days).
   3. A price more than 5x away from the last valid price that comes back within 1.5x inside 14 days is set missing for the excursion (207,811 coin-days).
