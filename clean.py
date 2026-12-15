@@ -10,7 +10,9 @@ R3  Spike that reverses (run first, on the raw prices): price is more than 5x aw
     which is acceptable only because it removes prints the vendor itself never traded on; it is reported, and a
     robustness run without R3 is in the write-up.
 R4  (weekly, in chars.py) a weekly return is unusable when price and market cap moved > 10x apart, or the price moved
-    > 100x with no market cap at the end of the week (token swaps, redenominations). Unusable in every delisting variant.
+    > 100x with no market cap at the end of the week (token swaps, redenominations), or rose more than 100x in the week
+    (price and market cap jumping together by hundreds of times overnight and staying there: unit changes, not trades).
+    Unusable in every delisting variant.
 """
 import numpy as np, pandas as pd
 
@@ -53,8 +55,9 @@ def apply(d: pd.DataFrame, use_r3=True):
 
 
 def weekly_return_ok(px0, px1, mc0, mc1):
-    """R4, weekly: a return is unusable when price and market cap moved inconsistently (> 10x apart in log terms), or the
-    price moved more than 100x while the market cap is missing at the end (token swaps / redenominations)."""
+    """R4, weekly: a return is unusable when price and market cap moved inconsistently (> 10x apart in log terms), the
+    price moved more than 100x while the market cap is missing at the end (token swaps / redenominations), or the price
+    rose more than 100x in the week (data breaks such as tominet Dec 2025, everscale May 2026)."""
     rp = np.log(px1 / px0); rm = np.log(mc1 / mc0)
-    bad = (np.isfinite(rm) & (np.abs(rp - rm) > np.log(10))) | (~np.isfinite(rm) & (np.abs(rp) > np.log(100)))
+    bad = (np.isfinite(rm) & (np.abs(rp - rm) > np.log(10))) | (~np.isfinite(rm) & (np.abs(rp) > np.log(100))) | (rp > np.log(101))
     return ~bad

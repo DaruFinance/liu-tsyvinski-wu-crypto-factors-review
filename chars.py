@@ -143,6 +143,12 @@ def build(delist='last'):
     stop = w.price.notna() & w.ret_next.isna()
     w['delist_week'] = stop
     w['ret_next_last'] = np.where(stop & adj & nx_last.notna(), nx_last / w.price - 1, np.where(stop, 0.0, np.nan))   # sell at last observed price
+    # the same R4 check on this path: a last-observed price that moved > 100x with no end-of-week market cap is a
+    # redenomination or bad print, not a return (plebbit, May 2026: price x6,600 overnight, market cap flat)
+    fb_ok = clean.weekly_return_ok(w.price.values, nx_last.values, w.market_cap.values, np.full(len(w), np.nan))
+    fb_bad = stop & adj & nx_last.notna() & ~fb_ok
+    w['ret_bad'] = w.ret_bad | fb_bad
+    w.loc[fb_bad, 'ret_next_last'] = np.nan
     w['ret_next_m100'] = np.where(stop & ~later_any, -1.0, w.ret_next_last)                                           # dead for good -> -100%
     w.loc[w.ret_bad, ['ret_next_last', 'ret_next_m100']] = np.nan     # an unusable return stays unusable in every variant
     if delist == 'last': w['ret'] = w.ret_next.fillna(w.ret_next_last)
