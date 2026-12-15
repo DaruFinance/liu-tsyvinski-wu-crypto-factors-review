@@ -16,13 +16,19 @@ ALIAS = {'XBT': 'BTC', 'XDG': 'DOGE', 'DSH': 'DASH', 'DRK': 'DASH', 'IOT': 'IOTA
          'RRT': 'RRT', 'XCH': 'XCHF', 'UST': 'USDT', 'ALG': 'ALGO', 'GNT': 'GNT', 'MIT': 'MITH', 'STJ': 'STORJ', 'POY': 'POLY',
          'CND': 'CND', 'ODE': 'ODEM', 'WPR': 'WPR', 'XRA': 'XRA', 'ZCN': 'ZCN', 'CTX': 'CTXC', 'UTN': 'UTNP', 'IQX': 'EOSIQ',
          'GSD': 'GUSD', 'PAS': 'PASS', 'DTH': 'DTH', 'EUT': 'EURT', 'MKR': 'MKR', 'ATO': 'ATOM', 'LYM': 'LYM', 'BFT': 'BFT'}
-STABLE_Q = ('USD', 'USDT', 'UST', 'USDC', 'BUSD', 'TUSD', 'PAX', 'DAI', 'FDUSD')
-QUOTES = sorted(STABLE_Q + ('BTC', 'XBT'), key=len, reverse=True)
+# quote currencies per venue, longest first. TUSD/BUSD are only checked where they exist (Binance): on Kraken
+# 'XBTUSD' must not read as XB + TUSD, nor 'ARBUSD' as AR + BUSD.
+QUOTES = {'binance': ('FDUSD', 'USDT', 'USDC', 'BUSD', 'BTC'),
+          'kraken': ('USDT', 'USDC', 'USD', 'XBT', 'BTC'), 'bitfinex': ('USDT', 'UST', 'USD', 'BTC'), 'coinbase': ('USDT', 'USDC', 'USD', 'BTC')}
 
 
-def split(pair):
-    p = pair.replace(':', '').replace('-', '').replace('_', '').upper()
-    for q in QUOTES:
+def split(pair, venue):
+    p = pair.upper()
+    for sep in (':', '-', '_'):
+        if sep in p:
+            b, q = p.rsplit(sep, 1)
+            return (b, 'BTC' if q in ('BTC', 'XBT') else 'USD' if q in ('USD', 'USDT', 'UST', 'USDC', 'BUSD', 'FDUSD') else None) if b else (None, None)
+    for q in QUOTES[venue]:
         if p.endswith(q) and len(p) > len(q):
             return p[:-len(q)], ('BTC' if q in ('BTC', 'XBT') else 'USD')
     return None, None
@@ -31,7 +37,7 @@ def split(pair):
 def load():
     fr = []
     def add(venue, kind, d, pair, ts, unit, o, h, l, c, v):
-        b, q = zip(*d[pair].map(split)) if len(d) else ((), ())
+        b, q = zip(*d[pair].map(lambda x: split(x, venue))) if len(d) else ((), ())
         fr.append(pd.DataFrame({'venue': venue, 'kind': kind, 'pair': d[pair].values, 'base': b, 'quote': q,
                                 'date': pd.to_datetime(d[ts], unit=unit).dt.normalize().values,
                                 'open': d[o].values, 'high': d[h].values, 'low': d[l].values, 'close': d[c].values, 'volume': d[v].values}))
@@ -46,7 +52,8 @@ def load():
         d = con.execute(q).df()
         d['open_time'] = np.where(d.open_time > 10**14, d.open_time // 1000, d.open_time)
         add('binance', kind, d, 'symbol', 'open_time', 'ms', 'open', 'high', 'low', 'close', 'volume')
-    v = pd.concat(fr, ignore_index=True).dropna(subset=['base'])
+    v = pd.concat(fr, ignore_index=True).dropna(subset=['base', 'quote'])
+    v = v[~v.base.isin(['EUR', 'GBP', 'AUD', 'CAD', 'CHF', 'JPY', 'USD'])]          # fiat FX pairs, not coins
     v = v[(v.close > 0) & (v.date <= '2026-12-12')]
     v['base_n'] = v.base.map(lambda x: ALIAS.get(x, x))
     # perp contracts quoted per 1000 / 1000000 units (1000PEPEUSDT): note the multiplier
@@ -74,8 +81,9 @@ def build():
     e = e.merge(cg.dropna(), on=['coin_id', 'date'])
     e['ald'] = np.abs(np.log(e.close_usd / e.price))
     sc = e.groupby(['venue', 'kind', 'pair', 'coin_id']).ald.agg(['median', 'size']).reset_index()
-    sc = sc[sc['size'] >= 10].sort_values('median').groupby(['venue', 'kind', 'pair']).head(1)
-    sc = sc[sc['median'] < 0.05]
+    # among candidates whose prices agree (median |log ratio| < 5% over >= 10 common days), the one with the LONGEST
+    # common history wins: a bridged/wrapped copy can track the price as closely over a short life (Kraken ETHUSD case)
+    sc = sc[(sc['size'] >= 10) & (sc['median'] < 0.05)].sort_values(['size', 'median'], ascending=[False, True]).groupby(['venue', 'kind', 'pair']).head(1)
     out = sc[['venue', 'kind', 'pair', 'coin_id', 'size', 'median']].values.tolist()
     M = pd.DataFrame(out, columns=['venue', 'kind', 'pair', 'coin_id', 'overlap_days', 'med_abs_logdiff'])
     v.to_parquet(f'{F}/panel/venue_daily.parquet', index=False); M.to_parquet(f'{F}/panel/venue_map.parquet', index=False)
