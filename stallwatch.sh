@@ -3,7 +3,7 @@
 cd /home/daru/research_reviews/ltw_2022 || exit 1
 declare -A said
 while true; do
-  for p in pull_coingecko:pull.log pull_binance_btc_pairs:btc_pairs.log pull_coinbase:coinbase.log pull_bitfinex:bitfinex.log; do
+  for p in ${WATCH:-pull_coingecko:pull.log pull_binance_btc_pairs:btc_pairs.log}; do
     s=${p%%:*}; l=${p##*:}; age=$(( $(date +%s) - $(stat -c %Y "$l") ))
     if pgrep -f "$s.py" >/dev/null; then
       [ $age -gt 600 ] && [ "${said[$s]}" != stall ] && { echo "STALL $s: log idle ${age}s"; said[$s]=stall; }

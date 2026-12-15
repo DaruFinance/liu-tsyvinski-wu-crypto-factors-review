@@ -47,21 +47,27 @@ def rolling_reg(daily, weeks):
     ok = ~np.isnan(Y) & ~np.isnan(x2)[:, None] & ~np.isnan(x0)[:, None]
     Y0 = np.where(ok, Y, 0.0); O = ok.astype(np.float64)
     X = [np.nan_to_num(v) for v in (x0, x1, x2)]
-    def csum(a): z = np.cumsum(a, axis=0); return np.vstack([np.zeros((1,) + z.shape[1:]), z])
-    # windowed sums of everything the two regressions need, per coin (masked by the coin's availability)
-    terms = {'n': O, 'y': Y0, 'yy': Y0 * Y0}
-    for i in range(3):
-        terms[f'x{i}'] = O * X[i][:, None]; terms[f'x{i}y'] = Y0 * X[i][:, None]
-        for j in range(i, 3): terms[f'x{i}x{j}'] = O * (X[i] * X[j])[:, None]
-    C = {k: csum(v) for k, v in terms.items()}
-    del terms, Y0
+    # windowed sums of everything the two regressions need, per coin (masked by the coin's availability);
+    # each term is built and cumulated in place (float64), one at a time, to keep peak memory at ~15 matrices
+    def term(k):
+        if k == 'n': return O.copy()
+        if k == 'y': return Y0.copy()
+        if k == 'yy': return Y0 * Y0
+        if k.endswith('y'): return Y0 * X[int(k[1])][:, None]
+        if len(k) == 2: return O * X[int(k[1])][:, None]
+        return O * (X[int(k[1])] * X[int(k[3])])[:, None]
+    keys = ['n', 'y', 'yy'] + [f'x{i}' for i in range(3)] + [f'x{i}y' for i in range(3)] + [f'x{i}x{j}' for i in range(3) for j in range(i, 3)]
+    C = {}
+    for k in keys:
+        a = term(k); np.cumsum(a, axis=0, out=a); C[k] = a
+    del Y0, O
     out = []
     for _, r in weeks.iterrows():
         # window: the 365 days before the formation week (ends the day before the week's first day)
         first = r.week_end - pd.Timedelta(days=int(r.ndays) - 1)
         e = di.get(first - pd.Timedelta(days=1)); s = di.get(first - pd.Timedelta(days=365))
         if e is None or s is None: continue
-        S = {k: C[k][e + 1] - C[k][s] for k in C}
+        S = {k: C[k][e] - (C[k][s - 1] if s > 0 else 0.0) for k in C}
         n = S['n']; good = n >= MIN_REG_DAYS
         if not good.any(): continue
         def solve(k):  # OLS of y on [1, x0..x_{k-1}] from sums; returns SSR
