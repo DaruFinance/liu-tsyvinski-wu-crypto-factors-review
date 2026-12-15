@@ -14,7 +14,7 @@ Market cap or price <= 0 is treated as MISSING (CoinGecko writes 0 and -1 where 
 import duckdb, numpy as np, pandas as pd, os, sys
 
 F = '/mnt/f/ltw_2022'
-OUT = f'{F}/panel'
+OUT = os.environ.get('LTW_PANEL', f'{F}/panel')
 
 
 def week_index(dates: pd.Series) -> pd.DataFrame:
@@ -39,6 +39,9 @@ def load_daily(limit_coins=None):
         d.loc[~(d[k] > 0), k] = np.nan
     d.loc[~(d.volume >= 0), 'volume'] = np.nan
     d = d.drop(columns='ts_ms').sort_values(['coin_id', 'date']).reset_index(drop=True)
+    import clean, json
+    d, log = clean.apply(d, use_r3=os.environ.get('LTW_NO_R3') != '1')
+    print('vendor-error filter:', log); json.dump(log, open(f'{OUT}/clean_log.json', 'w'))
     return d
 
 
