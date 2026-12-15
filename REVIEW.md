@@ -152,7 +152,7 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 | 3-week momentum | 4.0% | 2.2% (1.72) | 1.1% (1.98) |
 | 4-week momentum | 4.6% | 1.9% (1.50) | 1.0% (1.90) |
 
-Size is insignificant here too, as in the slides, but only 2-week momentum is significant to July 2020 (t 2.30), with momentum returns at a quarter to just over half of the slides' numbers, and the subset averages only 43 coins a week before mid-2020, fewer than the 106-coin tradable universe in T11, where even a 4% premium is caught only 82% of the time.
+Size is insignificant here too, as in the slides, but only 2-week momentum is significant to July 2020 (t 2.30), with momentum returns at a quarter to just over half of the slides' numbers, and the subset averages only 43 coins a week before mid-2020, fewer than the 106-coin tradable universe in T11, where even a 4% premium is caught only 83% of the time.
 
 **The full-universe momentum results depend on cleaning.** Rule R3 removes prices that jump more than 5x and come back within 14 days. Most of these are vendor errors (one coin's price sat 100,000 times too low for nine days), but some may be real pump-and-dumps, and dropping those helps momentum.
 
@@ -176,13 +176,13 @@ A test that finds nothing is only informative if it could have found something. 
 
 | Universe | Sample | Coins a week | False positives (target 5%) | Caught at 1%/wk | 2%/wk | 3%/wk | 4%/wk |
 |---|---|---|---|---|---|---|---|
-| All coins | 2014-2018 | 251 | 6.8% | 10% | 42% | 68% | 88% |
-| All coins | 2014-Jul 2020 | 362 | 6.0% | 19% | 61% | 87% | 98% |
-| All coins | Aug 2020-Nov 2026 | 2,476 | 5.2% | 92% | 100% | 100% | 100% |
-| Tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 82% |
+| All coins | 2014-2018 | 251 | 6.8% | 10% | 42% | 69% | 88% |
+| All coins | 2014-Jul 2020 | 362 | 6.0% | 19% | 61% | 87% | 99% |
+| All coins | Aug 2020-Nov 2026 | 2,476 | 5.2% | 93% | 100% | 100% | 100% |
+| Tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 83% |
 | Tradable | Aug 2020-Nov 2026 | 487 | 5.8% | 86% | 100% | 100% | 100% |
 
-False positives sit between 3% and 7%, close to 5% given that 500 runs carry a sampling error of about 1 percentage point, so the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
+False positives sit between 3% and 7%, close to 5% given that 500 runs carry a sampling error of about 1 percentage point, so the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 69% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
 
 A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation, read off the planted-premium grid by linear interpolation, matches that rule within 0.6 percentage points in every full-universe window (0.91% by the rule vs 0.89% simulated after 2020).
 
@@ -202,7 +202,7 @@ A random score has calmer quintiles than a size sort, whose bottom quintile hold
 - **Size after 2020:** the test would catch any premium above 0.9% a week and finds -0.2%, so the paper's 3.4% is ruled out.
 - **Momentum after 2020:** 1-, 2- and 3-week momentum come in 2.4 to 4.2 standard errors below the paper's spreads, so those are ruled out at the published size; 4-week momentum is 1.4 standard errors below and could still match the paper's 2.5%.
 - **Price and the two volume sorts in the paper's sample:** these tests need 4-10% premiums to be reliable, so failing to replicate them says little either way.
-- **Tradable coins before 2020:** even a 4% premium is caught only 82% of the time, and no claim in this review rests on that window.
+- **Tradable coins before 2020:** even a 4% premium is caught only 83% of the time, and no claim in this review rests on that window.
 
 ## 5. The one change: trade only what was tradable
 

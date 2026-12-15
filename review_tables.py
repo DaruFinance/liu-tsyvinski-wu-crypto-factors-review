@@ -2,7 +2,9 @@
 import json, pandas as pd, numpy as np
 R = '/home/daru/research_reviews/ltw_2022/results'; F = '/mnt/f/ltw_2022'
 out = []
-def pct(x, d=1): return '' if pd.isna(x) else f'{100 * x:.{d}f}%'
+from decimal import Decimal, ROUND_HALF_UP
+def pct(x, d=1):  # round half up, as readers and the page's charts do
+    return '' if pd.isna(x) else str(Decimal(str(round(float(100 * x), 10))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP)) + '%'
 def tt(x): return '' if pd.isna(x) else f'{x:.2f}'
 NAMES = {'MCAP': 'Size (market cap)', 'PRC': 'Price', 'MAXDPRC': 'Max daily price', 'r1_0': '1-week momentum', 'r2_0': '2-week momentum',
          'r3_0': '3-week momentum', 'r4_0': '4-week momentum', 'r4_1': '1-to-4-week momentum', 'PRCVOL': 'Dollar volume',

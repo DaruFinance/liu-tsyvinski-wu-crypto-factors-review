@@ -136,11 +136,11 @@ Vendor-error filter: {'R1_mcap_above_btc': 34, 'R3_spike_reverts_days': 207811, 
 
 | Universe | Sample | Coins a week | False positives (target 5%) | Power at 1%/wk | 2%/wk | 3%/wk | 4%/wk |
 |---|---|---|---|---|---|---|---|
-| full | 2014-2018 | 251 | 6.8% | 10% | 42% | 68% | 88% |
-| full | 2014-Jul 2020 | 362 | 6.0% | 19% | 61% | 87% | 98% |
-| full | Aug 2020-Nov 2026 | 2476 | 5.2% | 92% | 100% | 100% | 100% |
+| full | 2014-2018 | 251 | 6.8% | 10% | 42% | 69% | 88% |
+| full | 2014-Jul 2020 | 362 | 6.0% | 19% | 61% | 87% | 99% |
+| full | Aug 2020-Nov 2026 | 2476 | 5.2% | 93% | 100% | 100% | 100% |
 | tradable | 2014-2018 | 66 | 2.6% | 6% | 14% | 34% | 50% |
-| tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 82% |
+| tradable | 2014-Jul 2020 | 106 | 3.0% | 10% | 40% | 71% | 83% |
 | tradable | Aug 2020-Nov 2026 | 487 | 5.8% | 86% | 100% | 100% | 100% |
 
 ## T12. Smallest weekly premium each test would catch 80% of the time (2.8 x standard error)
