@@ -131,3 +131,29 @@ Vendor-error filter: {'R1_mcap_above_btc': 34, 'R3_spike_reverts_days': 207811, 
 | 3-week momentum | 1.61 / 0.59 | 0.97 / 0.40 | 1.57 / 1.52 | 0.47% / 0.45% |
 | 4-week momentum | 2.04 / 1.61 | 2.29 / 1.06 | 2.39 / 2.36 | 0.95% / 0.94% |
 | 1-to-4-week momentum | 0.60 / 1.07 | 2.28 / 2.45 | 1.00 / 0.95 | 0.16% / 0.14% |
+
+## T11. Controls on the real panel: random-score sorts (500 placebo runs, 200 runs per planted premium)
+
+| Universe | Sample | Coins a week | False positives (target 5%) | Power at 1%/wk | 2%/wk | 3%/wk | 4%/wk |
+|---|---|---|---|---|---|---|---|
+| full | 2014-2018 | 251 | 3.4% | 18% | 43% | 68% | 91% |
+| full | 2014-Jul 2020 | 362 | 5.8% | 20% | 62% | 89% | 98% |
+| full | Aug 2020-Nov 2026 | 2477 | 5.2% | 88% | 100% | 100% | 100% |
+| tradable | 2014-2018 | 66 | 5.2% | 6% | 12% | 32% | 46% |
+| tradable | 2014-Jul 2020 | 106 | 3.0% | 14% | 31% | 64% | 79% |
+| tradable | Aug 2020-Nov 2026 | 487 | 5.0% | 81% | 100% | 100% | 100% |
+
+## T12. Smallest weekly premium each test would catch 80% of the time (2.8 x standard error)
+
+| Strategy | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 | Paper (draft) |
+|---|---|---|---|---|
+| Size (market cap) | 2.7% | 2.1% | 8.5% | -3.4% |
+| Price | 6.1% | 4.7% | 2.0% | -3.9% |
+| Max daily price | 6.1% | 4.7% | 2.0% | -4.1% |
+| 1-week momentum | 4.4% | 3.4% | 1.6% | 2.7% |
+| 2-week momentum | 4.2% | 3.3% | 2.0% | 3.3% |
+| 3-week momentum | 4.0% | 3.2% | 2.1% | 4.1% |
+| 4-week momentum | 3.7% | 3.0% | 1.7% | 2.5% |
+| 1-to-4-week momentum | 4.0% | 3.1% | 1.6% |  |
+| Dollar volume | 10.4% | 7.9% | 1.1% | -3.2% |
+| Volatility of dollar volume | 5.4% | 4.1% | 1.2% | -3.0% |

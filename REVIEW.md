@@ -1,7 +1,7 @@
 # Common Risk Factors in Cryptocurrency, replicated, extended to 2026 and made tradable
 
 **Paper:** Liu, Yukun, Aleh Tsyvinski and Xi Wu (2022), "Common Risk Factors in Cryptocurrency," *Journal of Finance* 77(2), 1133-1177.
-**Versions compared:** the April 2019 working paper (sample 2014-2018) and the November 2019 conference slides (sample to June 2019). The published version extends the sample to July 2020; its tables are not reproduced here.
+**Versions compared:** the April 2019 working paper (sample 2014-2018, free on the Yale Cowles and NBER sites) and the November 2019 conference slides (sample to June 2019). The published Journal of Finance version, which runs the sample to July 2020, is paywalled: Wiley charges $16 for 48 hours of online reading, $27 for online access and $62 for a download. No free copy of it or its Internet Appendix is posted. This review therefore compares against the public 2019 versions and runs its own July 2020 window, without the published tables.
 **Data:** daily prices, market caps and volumes for every coin CoinGecko lists, live and dead (59,698 ids), from the CoinGecko API (https://www.coingecko.com/en/api). Exchange data: Binance spot and USD-M perpetuals (data.binance.vision), Kraken, Bitfinex and Coinbase public daily candles.
 
 ## The claim
@@ -14,9 +14,9 @@ Take the stock-market signals that need only price, volume and market cap. Build
 |---|---|
 | Does the sample match? | Yes. Coin counts per year are within 14% of the paper (T1). |
 | Does the size premium replicate? | In sign and rough size, yes (-2.2% a week, t -2.30, vs -3.4%), but it disappears without 2017, above a $10M floor or with extreme returns capped. |
-| Does 3-week momentum replicate? | No. 1.7% a week (t 1.21) vs 4.1% (t 2.74). 2-week momentum does replicate (4.0%, t 2.62). |
+| Does 3-week momentum replicate? | Not at the paper's size: 1.7% a week (t 1.21) vs 4.1% (t 2.74), a gap of 1.7 standard errors. 2-week momentum does replicate (4.0%, t 2.62). |
 | Do the ten survive multiple testing in the paper's sample? | None does, under either BH-FDR or Romano-Wolf. |
-| Out of sample (Aug 2020-Nov 2026)? | Size is gone. The momentum factor earns 1.5% a week (t 3.38), though in the full universe that depends on how bad prints are cleaned. |
+| Out of sample (Aug 2020-Nov 2026)? | Momentum survives at about a third of the paper's size, and the momentum factor earns 1.5% a week (t 3.38). Size cannot be judged in the full universe (the test only catches premiums above 8.5% a week), but small coins lose once extreme returns are capped. |
 | Can you trade it? | Momentum mostly can: 4-week momentum nets 0.95% a week (t 1.81) after fees, a 10 bp half-spread and funding, while size earns nothing significant even before costs. |
 
 Momentum is a lasting effect in larger, tradable coins, where it does not depend on data cleaning, while the specific 3-week horizon is not special and size was a 2017 small-coin effect.
@@ -132,7 +132,7 @@ The 26 sorts are the draft's 25 plus 1-to-4-week momentum from the slides. Roman
 | 4-week momentum | 2.04 / 1.61 | 2.29 / 1.06 | 2.39 / 2.36 | 0.95% / 0.94% |
 | 1-to-4-week momentum | 0.60 / 1.07 | 2.28 / 2.45 | 1.00 / 0.95 | 0.16% / 0.14% |
 
-Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 4 the rule changes almost nothing, since coins listed on major exchanges rarely carry these prints. Only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
+Without R3, size gets stronger and short-term momentum weaker across all coins. Inside the tradable universe of section 5 the rule changes almost nothing, since coins listed on major exchanges rarely carry these prints. Only 1-to-4-week momentum, which skips the latest week, holds in the full universe either way.
 
 ## 3. Out of sample, August 2020-November 2026
 
@@ -149,7 +149,7 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 | 1-to-4-week momentum | 2.28 | 2.51 | 0.44 | 3.26 | 3.56 |
 
 **Results on the new data:**
-- **Size:** the premium is gone. With extreme returns capped, it reverses: big coins beat small ones (t 4.81).
+- **Size:** no premium shows (t -1.07), although section 4 shows this test is too noisy to rule one out, and with extreme returns capped it reverses as big coins beat small ones (t 4.81).
 - **Momentum:** it holds across horizons, and with terciles or capped returns it is stronger than in the paper's own sample, with the momentum factor CMOM earning 1.5% a week (t 3.38).
 - **Coin age:** older coins beat younger ones by 1.4% a week (t 3.52), making age the only one of the 26 sorts that survives BH-FDR, although the paper found nothing for it.
 
@@ -166,7 +166,43 @@ The new data has six years of weekly returns and about 2,500 coins a week, again
 
 This confirms the slides' direction: size is not significant on these exchanges, and momentum is. The momentum returns are about half the size reported in the slides, though. Before mid-2020 the subset averages 43 coins a week.
 
-## 4. The one change: trade only what was tradable
+## 4. Could these tests have seen it?
+
+A test that finds nothing is only informative if it could have found something. So the same pipeline was run on the real panel with a random score in place of each characteristic, 500 times per sample, to count false positives. It was run again 200 times per size with a known weekly premium planted in the real returns (top quintile of the random score +half, bottom quintile -half), to count how often the premium is caught.
+
+**T11. Controls on the real panel**
+
+| Universe | Sample | Coins a week | False positives (target 5%) | Caught at 1%/wk | 2%/wk | 3%/wk | 4%/wk |
+|---|---|---|---|---|---|---|---|
+| All coins | 2014-2018 | 251 | 3.4% | 18% | 43% | 68% | 91% |
+| All coins | 2014-Jul 2020 | 362 | 5.8% | 20% | 62% | 89% | 98% |
+| All coins | Aug 2020-Nov 2026 | 2,477 | 5.2% | 88% | 100% | 100% | 100% |
+| Tradable | 2014-Jul 2020 | 106 | 3.0% | 14% | 31% | 64% | 79% |
+| Tradable | Aug 2020-Nov 2026 | 487 | 5.0% | 81% | 100% | 100% | 100% |
+
+False positives sit near 5%, so the pipeline does not invent effects. Power is the problem in the paper's own sample, where a 3% weekly premium is caught only 68% of the time. The paper's significant spreads of 2.5-4.1% at t 2.0-2.7 sit right at that edge, which is where reported effects come out inflated, because only the draws that happened to land high cleared the bar.
+
+A random score has calmer quintiles than a size sort, whose bottom quintile holds the most volatile coins, so each real strategy needs its own figure. Planted premiums are caught 80% of the time at about 2.8 standard errors of the strategy's own weekly spread, and the simulation matches that rule (0.94% computed vs about 1% simulated after 2020).
+
+**T12. Smallest weekly premium each test catches 80% of the time**
+
+| Strategy | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 | Paper's spread |
+|---|---|---|---|---|
+| Size | 2.7% | 2.1% | 8.5% | -3.4% |
+| Price | 6.1% | 4.7% | 2.0% | -3.9% |
+| 1-week momentum | 4.4% | 3.4% | 1.6% | 2.7% |
+| 2-week momentum | 4.2% | 3.3% | 2.0% | 3.3% |
+| 3-week momentum | 4.0% | 3.2% | 2.1% | 4.1% |
+| 4-week momentum | 3.7% | 3.0% | 1.7% | 2.5% |
+| Dollar volume | 10.4% | 7.9% | 1.1% | -3.2% |
+
+**How each verdict reads against these thresholds:**
+- **Size, all coins after 2020:** the test could not have caught the paper's 3.4%, so "gone" is not established there. The evidence against size comes from the capped-return run (t +4.81, small coins lose) and from the tradable universe, where a premium above 1.2% a week would show and the estimate is 0.32%.
+- **Momentum after 2020:** the tests would catch about 2% a week, and the estimates of 0.7-1.4% rule out the paper's 2.5-4.1%. The effect is real and about a third of the published size.
+- **Price and the two volume sorts in the paper's sample:** these tests need 4-10% premiums to be reliable, so failing to replicate them says little either way.
+- **Tradable coins before 2020:** even a 4% premium is caught only 79% of the time, and no claim in this review rests on that window.
+
+## 5. The one change: trade only what was tradable
 
 Of the 1,797 coins (stablecoins excluded) in the 2018 $1M universe, only 208 ever traded on Binance, Kraken, Bitfinex or Coinbase. The rebuilt test therefore keeps a coin in a formation week only if it traded that day with positive volume on one of those four, against USD, a stablecoin or BTC.
 

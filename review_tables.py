@@ -119,3 +119,17 @@ for c in rows:
     out2.append(f"| {NAMES[c]} | {tt(A['jf_2014_2020jul'].loc[c].ls_t)} / {tt(B['jf_2014_2020jul'].loc[c].ls_t)} | {tt(A['oos_2020aug_2026nov'].loc[c].ls_t)} / {tt(B['oos_2020aug_2026nov'].loc[c].ls_t)} | "
                 f"{tt(ta.loc[c].ls_gross_t)} / {tt(tb.loc[c].ls_gross_t)} | {pct(ta.loc[c].ls_net_mean, 2)} / {pct(tb.loc[c].ls_net_mean, 2)} |")
 open(f'{R}/review_tables.md', 'a').write('\n' + '\n'.join(out2) + '\n'); print('\n'.join(out2))
+
+# T11 controls: placebo false-positive rate and power, T12 per-strategy detectable effect
+C = pd.read_csv(f'{R}/controls/controls.csv')
+lab = {'draft_2014_2018': '2014-2018', 'jf_2014_2020jul': '2014-Jul 2020', 'oos_2020aug_2026nov': 'Aug 2020-Nov 2026'}
+o3 = ['## T11. Controls on the real panel: random-score sorts (500 placebo runs, 200 runs per planted premium)', '',
+      '| Universe | Sample | Coins a week | False positives (target 5%) | Power at 1%/wk | 2%/wk | 3%/wk | 4%/wk |', '|---|---|---|---|---|---|---|---|']
+for _, r in C[C.window.isin(lab)].iterrows():
+    o3.append(f"| {r.universe} | {lab[r.window]} | {r.avg_coins:.0f} | {pct(r.placebo_false_positive_rate)} | {pct(r['power_0.01'], 0)} | {pct(r['power_0.02'], 0)} | {pct(r['power_0.03'], 0)} | {pct(r['power_0.04'], 0)} |")
+Mx = pd.read_csv(f'{R}/controls/strategy_mde.csv')
+o3 += ['', '## T12. Smallest weekly premium each test would catch 80% of the time (2.8 x standard error)', '', '| Strategy | 2014-2018 | 2014-Jul 2020 | Aug 2020-Nov 2026 | Paper (draft) |', '|---|---|---|---|---|']
+for c in TEN:
+    x = Mx[Mx.strategy == c].set_index('window')
+    o3.append(f"| {NAMES[c]} | {pct(x.loc['draft_2014_2018'].mde80)} | {pct(x.loc['jf_2014_2020jul'].mde80)} | {pct(x.loc['oos_2020aug_2026nov'].mde80)} | {pct(x.loc['draft_2014_2018'].paper)} |")
+open(f'{R}/review_tables.md', 'a').write('\n' + '\n'.join(o3) + '\n'); print('\n'.join(o3))
