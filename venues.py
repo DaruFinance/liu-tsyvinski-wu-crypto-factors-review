@@ -1,0 +1,95 @@
+"""One daily table of exchange markets and a map from exchange tickers to CoinGecko ids.
+
+venue_daily.parquet: venue, pair, base, quote(USD|BTC), date, open, high, low, close(in quote), volume(base units),
+                     close_usd, dvol_usd. kind = spot | perp.
+venue_map.parquet:   venue, pair, coin_id, overlap_days, med_abs_logdiff, scale (perp 1000X contracts).
+
+Matching: candidates are CoinGecko ids whose symbol equals the ticker base (after the alias table).
+The best candidate by median |log(exchange close in USD / CoinGecko price)| over common days wins,
+if that median is < 5% over >= 10 common days. BTC-quoted closes are converted with CoinGecko's BTC price.
+"""
+import glob, json, re, numpy as np, pandas as pd, duckdb
+
+F = '/mnt/f/ltw_2022'
+ALIAS = {'XBT': 'BTC', 'XDG': 'DOGE', 'DSH': 'DASH', 'DRK': 'DASH', 'IOT': 'IOTA', 'QTM': 'QTUM', 'BCC': 'BCH', 'BAB': 'BCH',
+         'MNA': 'MANA', 'DAT': 'DATA', 'QSH': 'QASH', 'YYW': 'YOYOW', 'SNG': 'SNGLS', 'AID': 'AIDOC', 'SPK': 'SPANK', 'TRI': 'TRIO',
+         'RRT': 'RRT', 'XCH': 'XCHF', 'UST': 'USDT', 'ALG': 'ALGO', 'GNT': 'GNT', 'MIT': 'MITH', 'STJ': 'STORJ', 'POY': 'POLY',
+         'CND': 'CND', 'ODE': 'ODEM', 'WPR': 'WPR', 'XRA': 'XRA', 'ZCN': 'ZCN', 'CTX': 'CTXC', 'UTN': 'UTNP', 'IQX': 'EOSIQ',
+         'GSD': 'GUSD', 'PAS': 'PASS', 'DTH': 'DTH', 'EUT': 'EURT', 'MKR': 'MKR', 'ATO': 'ATOM', 'LYM': 'LYM', 'BFT': 'BFT'}
+STABLE_Q = ('USD', 'USDT', 'UST', 'USDC', 'BUSD', 'TUSD', 'PAX', 'DAI', 'FDUSD')
+QUOTES = sorted(STABLE_Q + ('BTC', 'XBT'), key=len, reverse=True)
+
+
+def split(pair):
+    p = pair.replace(':', '').replace('-', '').replace('_', '').upper()
+    for q in QUOTES:
+        if p.endswith(q) and len(p) > len(q):
+            return p[:-len(q)], ('BTC' if q in ('BTC', 'XBT') else 'USD')
+    return None, None
+
+
+def load():
+    fr = []
+    def add(venue, kind, d, pair, ts, unit, o, h, l, c, v):
+        b, q = zip(*d[pair].map(split)) if len(d) else ((), ())
+        fr.append(pd.DataFrame({'venue': venue, 'kind': kind, 'pair': d[pair].values, 'base': b, 'quote': q,
+                                'date': pd.to_datetime(d[ts], unit=unit).dt.normalize().values,
+                                'open': d[o].values, 'high': d[h].values, 'low': d[l].values, 'close': d[c].values, 'volume': d[v].values}))
+    k = pd.read_parquet(f'{F}/kraken_spot_1d.parquet'); add('kraken', 'spot', k, 'pair', 'time', 's', 'open', 'high', 'low', 'close', 'volume')
+    b = pd.concat([pd.read_parquet(f) for f in glob.glob(f'{F}/bitfinex_spot_1d/*.parquet')]); add('bitfinex', 'spot', b, 'pair', 'ts_ms', 'ms', 'open', 'high', 'low', 'close', 'volume')
+    c = pd.concat([pd.read_parquet(f) for f in glob.glob(f'{F}/coinbase_spot_1d/*.parquet')]); add('coinbase', 'spot', c, 'product', 'time', 's', 'open', 'high', 'low', 'close', 'volume')
+    n = pd.concat([pd.read_parquet(f) for f in glob.glob(f'{F}/binance_spot_btc_1d/*.parquet')]); add('binance', 'spot', n, 'symbol', 'open_time', 'ms', 'open', 'high', 'low', 'close', 'volume')
+    con = duckdb.connect(); con.execute("set threads=4")
+    for kind, feed in (('spot', 'spot_klines_1d'), ('perp', 'futures_klines_1d')):
+        q = ' union all '.join(f"select regexp_extract(filename,'{feed}/([^/]+)/',1) symbol, open_time, open, high, low, close, volume "
+                               f"from read_parquet('/mnt/f/binance_dataset/{p}/{feed}/*/*.parquet', filename=true)" for p in ('1_full', '2_holdout', '3_new'))
+        d = con.execute(q).df()
+        d['open_time'] = np.where(d.open_time > 10**14, d.open_time // 1000, d.open_time)
+        add('binance', kind, d, 'symbol', 'open_time', 'ms', 'open', 'high', 'low', 'close', 'volume')
+    v = pd.concat(fr, ignore_index=True).dropna(subset=['base'])
+    v = v[(v.close > 0) & (v.date <= '2026-12-12')]
+    v['base_n'] = v.base.map(lambda x: ALIAS.get(x, x))
+    # perp contracts quoted per 1000 / 1000000 units (1000PEPEUSDT): note the multiplier
+    m = v.base_n.str.extract(r'^(1000000|1000|100|10)(.+)$')
+    v['mult'] = np.where(m[0].notna() & (v.kind == 'perp') | m[0].notna() & v.base_n.str.match(r'^1000'), pd.to_numeric(m[0], errors='coerce'), 1.0)
+    v.loc[v.mult.isna(), 'mult'] = 1.0
+    v['base_n'] = np.where(v.mult > 1, m[1], v.base_n)
+    return v
+
+
+def build():
+    v = load()
+    cg = pd.read_parquet('/mnt/f/ltw_2022/panel/daily_clean.parquet', columns=['coin_id', 'date', 'price'])
+    btc = cg[cg.coin_id == 'bitcoin'].set_index('date').price
+    v['close_usd'] = np.where(v.quote == 'USD', v.close, v.close * v.date.map(btc)) / v.mult
+    v['dvol_usd'] = v.volume * v.close_usd * v.mult
+    L = json.load(open(f'{F}/coingecko/coin_lists.json'))
+    sym = pd.DataFrame([(c['id'], c['symbol'].upper()) for s in ('active', 'inactive') for c in L[s]], columns=['coin_id', 'symbol']).drop_duplicates('coin_id')
+    have = set(cg.coin_id.unique())
+    sym = sym[sym.coin_id.isin(have)]
+    pairs = v.groupby(['venue', 'kind', 'pair', 'base_n']).size().reset_index()[['venue', 'kind', 'pair', 'base_n']]
+    cand = pairs.merge(sym, left_on='base_n', right_on='symbol')
+    cgi = cg.dropna().set_index(['coin_id', 'date']).price
+    out = []
+    vv = v.dropna(subset=['close_usd']).set_index(['venue', 'kind', 'pair'])
+    for key, g in cand.groupby(['venue', 'kind', 'pair']):
+        e = vv.loc[key].set_index('date').close_usd
+        best = None
+        for cid in g.coin_id:
+            try: p = cgi.loc[cid]
+            except KeyError: continue
+            j = pd.concat([e, p], axis=1, join='inner').dropna()
+            if len(j) < 10: continue
+            s = np.median(np.abs(np.log(j.iloc[:, 0] / j.iloc[:, 1])))
+            if best is None or s < best[2]: best = (cid, len(j), s)
+        if best and best[2] < 0.05: out.append((*key, *best))
+    M = pd.DataFrame(out, columns=['venue', 'kind', 'pair', 'coin_id', 'overlap_days', 'med_abs_logdiff'])
+    v.to_parquet(f'{F}/panel/venue_daily.parquet', index=False); M.to_parquet(f'{F}/panel/venue_map.parquet', index=False)
+    allp = v.groupby(['venue', 'kind']).pair.nunique()
+    print(pd.DataFrame({'pairs': allp, 'matched': M.groupby(['venue', 'kind']).pair.nunique()}))
+    dv = v.merge(M[['venue', 'kind', 'pair']], on=['venue', 'kind', 'pair'], how='left', indicator=True)
+    print('share of USD volume matched, by venue:', (dv[dv._merge == 'both'].groupby('venue').dvol_usd.sum() / dv.groupby('venue').dvol_usd.sum()).round(3).to_dict())
+
+
+if __name__ == '__main__':
+    build()
