@@ -11,7 +11,7 @@ import sys, os, numpy as np, pandas as pd
 from analysis import groups, tstat, nw_t
 
 P = '/mnt/f/ltw_2022/panel'
-GOOD = {'MCAP': 1, 'PRC': 1, 'MAXDPRC': 1, 'PRCVOL': 1, 'STDPRCVOL': 1, 'r1_0': 5, 'r2_0': 5, 'r3_0': 5, 'r4_0': 5}
+GOOD = {'MCAP': 1, 'PRC': 1, 'MAXDPRC': 1, 'PRCVOL': 1, 'STDPRCVOL': 1, 'r1_0': 5, 'r2_0': 5, 'r3_0': 5, 'r4_0': 5, 'r4_1': 5}
 PERP_FEE = .0005
 
 

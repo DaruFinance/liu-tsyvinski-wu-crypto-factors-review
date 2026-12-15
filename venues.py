@@ -69,20 +69,14 @@ def build():
     sym = sym[sym.coin_id.isin(have)]
     pairs = v.groupby(['venue', 'kind', 'pair', 'base_n']).size().reset_index()[['venue', 'kind', 'pair', 'base_n']]
     cand = pairs.merge(sym, left_on='base_n', right_on='symbol')
-    cgi = cg.dropna().set_index(['coin_id', 'date']).price
-    out = []
-    vv = v.dropna(subset=['close_usd']).set_index(['venue', 'kind', 'pair'])
-    for key, g in cand.groupby(['venue', 'kind', 'pair']):
-        e = vv.loc[key].set_index('date').close_usd
-        best = None
-        for cid in g.coin_id:
-            try: p = cgi.loc[cid]
-            except KeyError: continue
-            j = pd.concat([e, p], axis=1, join='inner').dropna()
-            if len(j) < 10: continue
-            s = np.median(np.abs(np.log(j.iloc[:, 0] / j.iloc[:, 1])))
-            if best is None or s < best[2]: best = (cid, len(j), s)
-        if best and best[2] < 0.05: out.append((*key, *best))
+    # one join: every (exchange pair, candidate coin) on common days, then the median |log price ratio| per candidate
+    e = v.dropna(subset=['close_usd'])[['venue', 'kind', 'pair', 'date', 'close_usd']].merge(cand[['venue', 'kind', 'pair', 'coin_id']], on=['venue', 'kind', 'pair'])
+    e = e.merge(cg.dropna(), on=['coin_id', 'date'])
+    e['ald'] = np.abs(np.log(e.close_usd / e.price))
+    sc = e.groupby(['venue', 'kind', 'pair', 'coin_id']).ald.agg(['median', 'size']).reset_index()
+    sc = sc[sc['size'] >= 10].sort_values('median').groupby(['venue', 'kind', 'pair']).head(1)
+    sc = sc[sc['median'] < 0.05]
+    out = sc[['venue', 'kind', 'pair', 'coin_id', 'size', 'median']].values.tolist()
     M = pd.DataFrame(out, columns=['venue', 'kind', 'pair', 'coin_id', 'overlap_days', 'med_abs_logdiff'])
     v.to_parquet(f'{F}/panel/venue_daily.parquet', index=False); M.to_parquet(f'{F}/panel/venue_map.parquet', index=False)
     allp = v.groupby(['venue', 'kind']).pair.nunique()

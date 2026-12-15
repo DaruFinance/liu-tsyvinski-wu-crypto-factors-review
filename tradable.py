@@ -41,6 +41,8 @@ def build():
     tr = tr.merge(sp, on=['venue', 'pair', 't'], how='left').rename(columns={'spread': 'half_spread_raw'})
     tr['half_spread'] = (tr.half_spread_raw / 2).fillna(tr.groupby('t').half_spread_raw.transform('median') / 2)
     tr['tradable'] = True
+    k = last[last.venue.isin(['kraken', 'coinbase', 'bitfinex']) & (last.quote == 'USD')].groupby(['coin_id', 't']).size().rename('n_kcb').reset_index()
+    tr = tr.merge(k, on=['coin_id', 't'], how='left'); tr['usd_kcb'] = tr.n_kcb.notna()
     perp = v[(v.kind == 'perp') & (v.volume > 0)].merge(weeks[['week_end', 't']], left_on='date', right_on='week_end')
     sh = perp.sort_values('dvol_usd').groupby(['coin_id', 't']).tail(1)[['coin_id', 't', 'pair']].rename(columns={'pair': 'perp_pair'})
     sh['shortable'] = True
@@ -54,7 +56,7 @@ def build():
     fw['t'] = fw.t_hold - 1                                                            # attach to formation week
     sh = sh.merge(fw[['perp_pair', 't', 'funding_rate']], on=['perp_pair', 't'], how='left').rename(columns={'funding_rate': 'funding_next'})
     out = tr.merge(sh, on=['coin_id', 't'], how='outer')
-    out['tradable'] = out.tradable.fillna(False).astype(bool); out['shortable'] = out.shortable.fillna(False).astype(bool)
+    for c in ('tradable', 'shortable', 'usd_kcb'): out[c] = out[c].astype('boolean').fillna(False).astype(bool)
     out.to_parquet(f'{P}/tradable.parquet', index=False)
     y = out.merge(weeks[['t', 'week_end']], on='t'); y['y'] = y.week_end.dt.year
     print(y.groupby('y').agg(tradable=('tradable', 'sum'), shortable=('shortable', 'sum')).div(52).round(1).rename(columns=lambda c: c + '_avg_per_week'))

@@ -32,7 +32,7 @@ def load_daily(limit_coins=None):
             where ts_ms % 86400000 = 0"""
     d = c.execute(q).df()
     if limit_coins:
-        keep = d.coin_id.drop_duplicates().sample(limit_coins, random_state=1)
+        keep = set(d.coin_id.drop_duplicates().sample(limit_coins, random_state=1)) | {'bitcoin'}   # BTC prices convert BTC-quoted pairs
         d = d[d.coin_id.isin(keep)]
     d['date'] = pd.to_datetime(d.ts_ms - 86400000, unit='ms')          # close date
     for k in ('price', 'market_cap'):

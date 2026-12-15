@@ -7,10 +7,15 @@ t-stats: plain (the paper's), plus Newey-West with 4 lags as a check.
 """
 import numpy as np, pandas as pd
 
-CHARS = ['MCAP', 'PRC', 'MAXDPRC', 'AGE', 'r1_0', 'r2_0', 'r3_0', 'r4_0', 'r8_0', 'r16_0', 'r50_0', 'r100_0',
+# 25 characteristics of the 2019 draft, plus r4_1 from the Nov 2019 slides / JF version (which drops RETSKEW and RETKURT): 26 in all
+CHARS = ['MCAP', 'PRC', 'MAXDPRC', 'AGE', 'r1_0', 'r2_0', 'r3_0', 'r4_0', 'r4_1', 'r8_0', 'r16_0', 'r50_0', 'r100_0',
          'VOL', 'PRCVOL', 'VOLSCALED', 'BETA', 'BETA2', 'IDIOVOL', 'RETVOL', 'RETSKEW', 'RETKURT', 'MAXRET', 'DELAY',
          'STDPRCVOL', 'DAMIHUD']
-NINE = ['MCAP', 'PRC', 'MAXDPRC', 'r1_0', 'r2_0', 'r3_0', 'r4_0', 'PRCVOL', 'STDPRCVOL']
+NINE = ['MCAP', 'PRC', 'MAXDPRC', 'r1_0', 'r2_0', 'r3_0', 'r4_0', 'PRCVOL', 'STDPRCVOL']          # draft's nine
+TEN = NINE + ['r4_1']                                                                             # slides' / JF's ten
+# Nov 2019 slides (sample Jan 2014 - Jun 2019): 5-1 means of the ten significant strategies, and the Kraken/Coinbase/Bitfinex USD subset
+SLIDES_LS = {'MCAP': -.042, 'PRC': -.030, 'MAXDPRC': -.031, 'r1_0': .025, 'r2_0': .035, 'r3_0': .045, 'r4_0': .023, 'r4_1': .023, 'PRCVOL': -.024, 'STDPRCVOL': -.023}
+SLIDES_EXCH_LS = {'MCAP': -.022, 'PRC': -.026, 'MAXDPRC': -.027, 'r1_0': .061, 'r2_0': .053, 'r3_0': .040, 'r4_0': .046, 'r4_1': .022, 'PRCVOL': -.025, 'STDPRCVOL': -.039}
 
 # paper (2019 draft) long-short 5-1 means and t-stats, Tables 3-7
 PAPER_LS = {'MCAP': (-.034, -2.557), 'PRC': (-.039, -2.420), 'MAXDPRC': (-.041, -2.483), 'AGE': (-.005, -.358),
@@ -19,7 +24,7 @@ PAPER_LS = {'MCAP': (-.034, -2.557), 'PRC': (-.039, -2.420), 'MAXDPRC': (-.041, 
             'VOL': (-.002, -.170), 'PRCVOL': (-.032, -2.016), 'VOLSCALED': (-.016, -1.332), 'BETA': (-.013, -1.256),
             'BETA2': (-.012, -1.191), 'IDIOVOL': (.009, .682), 'RETVOL': (-.017, -1.237), 'RETSKEW': (.005, .383),
             'RETKURT': (.006, .647), 'MAXRET': (-.006, -.441), 'DELAY': (-.001, -.159), 'STDPRCVOL': (-.030, -2.269),
-            'DAMIHUD': (.026, 1.478)}
+            'DAMIHUD': (.026, 1.478), 'r4_1': (np.nan, np.nan)}
 
 
 def tstat(x):

@@ -112,6 +112,9 @@ def build(delist='last'):
     for k in (1, 2, 3, 4, 8, 16, 50, 100):
         lag = gw.price.shift(k); tl = gw.t.shift(k)
         w[f'r{k}_0'] = np.where(w.t - tl == k, px / lag - 1, np.nan)
+    # slides / JF version: one-to-four-week momentum r4_1 = price(t-1) / price(t-4) - 1 (skips the latest week)
+    p1 = gw.price.shift(1); p4 = gw.price.shift(4)
+    w['r4_1'] = np.where((w.t - gw.t.shift(4) == 4) & (w.t - gw.t.shift(1) == 1), p1 / p4 - 1, np.nan)
     w['VOL'] = np.log(w.avg_coin_vol.where(w.avg_coin_vol > 0)); w['PRCVOL'] = np.log(w.avg_dvol.where(w.avg_dvol > 0))
     w['VOLSCALED'] = np.log((w.avg_dvol / w.market_cap).where(w.avg_dvol > 0))
     w['STDPRCVOL'] = np.log(w.sd_dvol.where(w.sd_dvol > 0))

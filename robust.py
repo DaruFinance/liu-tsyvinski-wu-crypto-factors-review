@@ -1,6 +1,6 @@
 """Luck test + robustness for the nine headline strategies, per window. Writes results/robust/*.csv and a markdown summary."""
 import os, sys, numpy as np, pandas as pd
-from analysis import sort_portfolios, tstat, CHARS, NINE
+from analysis import sort_portfolios, tstat, CHARS, TEN as NINE
 from replicate_windows import WINDOWS, window
 import mt
 

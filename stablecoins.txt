@@ -1,4 +1,6 @@
+3f-x-steakhouse-usdc-morpho-vault
 a7a5
+aave-usdt-v1
 aegis-yusd
 aexys-dollar
 agant-gbp
@@ -27,7 +29,6 @@ axis-usd
 bai-stablecoin
 basis-cash
 bdollar
-bean
 bfusd
 bilira
 binance-peg-busd
@@ -36,7 +37,6 @@ bitcoin-usd-btcfi
 blockchain-usd
 blox-myrc
 bob
-bob-network-bridged-usdt-bob-network
 bookusd
 brazilian-real
 bread-3
@@ -45,7 +45,6 @@ brix-emusd
 brl1
 brla-digital-brla
 brz
-buck-2
 bucket-protocol-buck-stablecoin
 byusd
 c1usd
@@ -69,12 +68,12 @@ cod3x-usd
 colombian-peso
 compliant-naira
 convertible-jpy-token
-cronos-bridged-usdt-cronos
 crown-brlv
 crvusd
 curve-fi-frax-usdc
 cygnus-finance-global-usd
 dai
+darkness-dollar
 decentralized-usd
 defi-money
 dephaser-jpy
@@ -85,6 +84,7 @@ djed
 dola-usd
 dollar-on-chain
 dtrinity-usd
+eclipse-bridged-usdc-eclipse
 electronic-usd
 ember-third-eye
 enosys-loans-cdp
@@ -122,6 +122,7 @@ good-game-us-dollar
 grai
 gusd
 gyen
+hastra-auto
 hedera-swiss-franc
 helio-protocol-hay
 hermetica-usdh
@@ -146,14 +147,13 @@ jpysc
 jupusd
 jusd
 just-stablecoin
-kei-stablecoin
 klaytn-dai
 kolibri-usd
 krw1
 krwt
 kyrgyz-som-stablecoin
-l2-standard-bridged-usdt-base
 last-usd
+layerzero-bridged-usdt-aptos
 level-usd
 leverup-usd
 liquid-loans-usdl
@@ -167,6 +167,7 @@ magic-internet-money-arbitrum
 magic-internet-money-avalanche
 magic-internet-money-fantom
 main-street-usd
+makerdao-arbitrum-bridged-dai-arbitrum-one
 mantra-usd
 megausd
 meta-usd
@@ -175,7 +176,6 @@ metamask-usd
 metronome-synth-usd
 mexican-peso
 mezo-usd
-midas-msyrupusdp
 mimatic
 monerium-eur-money
 monerium-eur-money-2
@@ -186,8 +186,8 @@ mountain-protocol-usdm
 move-dollar
 musd
 mxnb
-na-capital-as-a-service-sstn
 nectar
+nerona-usd
 nest-alpha-vault-lp
 newrails-euro
 noon-usn
@@ -195,7 +195,6 @@ nora-brazil-real
 nova-usd
 novatti-australian-digital-dollar
 nxusd
-obligate-trade-finance-yield
 ondo-u-s-dollar-token
 open-usd
 openeden-open-dollar
@@ -220,11 +219,13 @@ puso
 quantoz-eurq
 quantoz-usdq
 rai
+rainbow-bridged-usdc-aurora
 rainbow-bridged-usdt-aurora
 re-protocol-reusd
 real-mxn
 real-usd
 realfi-usdrf
+relend-network-usdc-hyperevm
 reservoir-rusd
 reservoir-srusd
 resolv-usr
@@ -233,7 +234,6 @@ rif-us-dollar
 ring-usd
 ripple-usd
 rome-stablecoin
-royal-dollar
 rubx
 rupiah-token
 rzusd
@@ -247,6 +247,7 @@ societe-generale-forge-eurcv
 sofiusd
 solid-2
 solomon-usdv
+soneium-bridged-usdc-soneium
 soulpeg-usd
 spark-token
 sperax-usd
@@ -257,12 +258,14 @@ stablecorp-qcad
 stablr-euro
 staked-usd-infra
 standx-dusd
+stargate-bridged-usdt-flare-network
 startale-usd
 stasis-eurs
 stbl-usst
+steakhouse-usdt
 stoneyield-usd
 straitsx-xusd
-strata-senior-nusd
+strata-senior-usdat
 strato-usdst
 superreturn-ssuperusd
 synapse-bridged-usdc-canto
@@ -277,8 +280,7 @@ threshold-usd
 token-teknoloji-a-s-euro
 tokenised-gbp
 tori-trusd
-tradable-apac-diversified-finance-provider-sstn
-tradable-latam-charge-card-ssn
+tradable-na-neobank-sstl
 true-usd
 united-stables
 unity-2
@@ -289,6 +291,7 @@ usa
 usad
 usd-2
 usd-coin
+usd-coin-avalanche-bridged-usdc-e
 usd-coinvertible
 usd-dwin
 usd-infra
@@ -308,7 +311,6 @@ usdsui
 usdtb
 usdtez
 usdtplus
-usdu
 usdx-2
 usdx-3
 usdx-money-usdx
@@ -319,11 +321,10 @@ usx-2
 uxd-stablecoin
 vai
 vcred
+verified-usd-foundation-usdv
 vnx-british-pound
 vnx-swiss-franc
 web-3-dollar
-wintermute-usdc-select
-wintermute-usdt-select
 wrapped-emusd
 xdai
 xsgd
@@ -337,5 +338,3 @@ zar-supercoin
 zar-universal
 zarp-stablecoin
 zephyr-protocol-stable-dollar
-zksync-bridged-usdc-zksync
-zusd
