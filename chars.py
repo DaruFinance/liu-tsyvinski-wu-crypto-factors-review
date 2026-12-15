@@ -130,6 +130,11 @@ def build(delist='last'):
     nx_px = gw.price.shift(-1); nx_t = gw.t.shift(-1); nx_last = gw.px_lastobs.shift(-1)
     adj = (nx_t - w.t) == 1
     w['ret_next'] = np.where(adj & nx_px.notna(), nx_px / w.price - 1, np.nan)
+    import clean
+    nx_mc = gw.market_cap.shift(-1)
+    ok = clean.weekly_return_ok(w.price.values, nx_px.values, w.market_cap.values, np.where(adj, nx_mc.values, np.nan))
+    w['ret_bad'] = adj & nx_px.notna() & ~ok
+    w.loc[w.ret_bad, 'ret_next'] = np.nan
     # coin present at end of t but no end-of-week price in t+1: it stopped trading during t+1 (or a gap)
     # dead for good = no later data AND the coin's last price is > 30 days before the end of the data (not just the sample end)
     last_px_date = daily.dropna(subset=['price']).groupby('coin_id').date.max()
@@ -139,6 +144,7 @@ def build(delist='last'):
     w['delist_week'] = stop
     w['ret_next_last'] = np.where(stop & adj & nx_last.notna(), nx_last / w.price - 1, np.where(stop, 0.0, np.nan))   # sell at last observed price
     w['ret_next_m100'] = np.where(stop & ~later_any, -1.0, w.ret_next_last)                                           # dead for good -> -100%
+    w.loc[w.ret_bad, ['ret_next_last', 'ret_next_m100']] = np.nan     # an unusable return stays unusable in every variant
     if delist == 'last': w['ret'] = w.ret_next.fillna(w.ret_next_last)
     elif delist == 'm100': w['ret'] = w.ret_next.fillna(w.ret_next_m100)
     else: w['ret'] = w.ret_next
@@ -162,6 +168,7 @@ def build(delist='last'):
     cm = cm.merge(weeks[['t', 'wid', 'week_end']], on='t')
     w.to_parquet(f'{P}/weekly_{delist}.parquet', index=False); cm.to_parquet(f'{P}/cmkt_{delist}.parquet', index=False)
     cm_d.to_parquet(f'{P}/cmkt_daily.parquet', index=False)
+    print('R4 unusable weekly returns in universe:', int((w.ret_bad & w.univ).sum()))
     print('coin-weeks', len(w), 'in universe', int(u.sum()), 'delist-week rows in universe', int((w.delist_week & u).sum()))
 
 
