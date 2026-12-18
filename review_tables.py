@@ -30,6 +30,26 @@ for c in ('AGE', 'RETVOL'):
     out.append(f"Not in the paper's ten, significant out of sample: {NAMES[c]} {pct(S['oos_2020aug_2026nov'].loc[c].ls_mean)} (t {tt(S['oos_2020aug_2026nov'].loc[c].ls_t)}).")
 out.append('')
 
+# T2b momentum inside each size half (paper: draft section 5.2, 3-week momentum quintiles within median size halves)
+MS = {k: pd.read_csv(f'{R}/main_last/{k}_mom_by_size.csv').set_index('half') for k in win}
+out += ['## T2b. 3-week momentum inside each half of the size distribution: weekly long-short return (t-stat)', '',
+        '| Size half | Paper, draft 2014-2018 | Ours, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |', '|---|---|---|---|---|']
+for h, lab_, pp in (('above_median', 'Above median', '4.2% (significant)'), ('below_median', 'Below median', '0.6% (not significant)')):
+    out.append(f'| {lab_} | {pp} | ' + ' | '.join(f"{pct(MS[k].loc[h].ls_mean)} ({tt(MS[k].loc[h].ls_t)})" for k in win) + ' |')
+out += ['', 'Paper column: 2019 draft, section 5.2 (the draft gives no t-stats for this test).', '']
+
+# T2c long the good quintile, short Bitcoin (paper: draft Table 12)
+PAPER_T12 = {'MCAP': (.034, 2.423), 'PRC': (.039, 2.295), 'MAXDPRC': (.040, 2.358), 'r1_0': (.009, .694), 'r2_0': (.018, 1.498), 'r3_0': (.030, 2.248),
+             'r4_0': (.014, 1.204), 'PRCVOL': (.032, 1.896), 'STDPRCVOL': (.030, 2.109)}
+SB = {k: pd.read_csv(f'{R}/main_last/{k}_short_btc.csv') for k in win}
+for k in SB: SB[k]['char'] = SB[k].strategy.str.replace(r'_q[15]_minus_btc$', '', regex=True); SB[k] = SB[k].set_index('char')
+out += ['## T2c. Long the good quintile, short Bitcoin: weekly return (t-stat)', '',
+        '| Strategy | Paper, draft 2014-2018 | Ours, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |', '|---|---|---|---|---|']
+for c in TEN:
+    pp = f'{pct(PAPER_T12[c][0])} ({tt(PAPER_T12[c][1])})' if c in PAPER_T12 else ''
+    out.append(f'| {NAMES[c]} | {pp} | ' + ' | '.join(f"{pct(SB[k].loc[c, 'mean'])} ({tt(SB[k].loc[c].t)})" for k in win) + ' |')
+out += ['', 'Paper column: 2019 draft, Table 12 (gross; Bitcoin could not be shorted in this review\'s data before September 2019, so these are paper-style gross spreads).', '']
+
 # T3 factors + spanning
 from replicate_windows import WINDOWS, window
 from analysis import tstat
@@ -57,7 +77,7 @@ for c in ('MCAP', 'r1_0', 'r2_0', 'r3_0', 'r4_0'):
 out += ['', f"Average coins in the subset per week: {ex['jf_2014_2020jul'].loc['MCAP'].avg_coins:.0f} (2014-Jul 2020), {ex['oos_2020aug_2026nov'].loc['MCAP'].avg_coins:.0f} (after).", '']
 
 # T6 multiple testing
-out += ['## T6. After correcting for the number of tests (26 sorts)', '', '| Sample | Significant at 5%, one test at a time | Survive BH-FDR | Survive Romano-Wolf | Deflated Sharpe probability, 3-week momentum (8 horizons tried) |', '|---|---|---|---|---|']
+out += ['## T6. After correcting for the number of tests (26 sorts)', '', '| Sample | Significant at 5%, one test at a time | Survive BH-FDR | Survive Romano-Wolf | Clear Harvey-Liu-Zhu t > 3 | Deflated Sharpe probability, 3-week momentum (8 horizons tried) |', '|---|---|---|---|---|---|']
 rr = open(f'{R}/robust/report.md').read(); import re
 dsr = [float(m) for m in re.findall(r"'dsr_prob_r3_0': np\.float64\(([0-9.]+)\)", rr)]
 wins_mt = ['draft_2014_2018', 'slides_2014_2019jun', 'jf_2014_2020jul', 'oos_2020aug_2026nov']
@@ -65,19 +85,22 @@ for k, d in zip(wins_mt, dsr):
     if k == 'slides_2014_2019jun': continue
     M = pd.read_csv(f'{R}/robust/{k}_multiple_testing.csv', index_col=0)
     nm = lambda L: ', '.join(NAMES.get(i, i) for i in L) or 'none'
-    out.append(f"| {win[k]} | {nm(M[M.p < .05].index)} | {nm(M[M.bh_reject_5pct].index)} | {nm(M[M.rw_reject_5pct].index)} | {d:.2f} |")
+    out.append(f"| {win[k]} | {nm(M[M.p < .05].index)} | {nm(M[M.bh_reject_5pct].index)} | {nm(M[M.rw_reject_5pct].index)} | {nm(M[M.hlz_t_gt_3].index)} | {d:.2f} |")
 out.append('')
 
 # T7 robustness
 V = {k: pd.read_csv(f'{R}/robust/{k}_variants.csv') for k in ('jf_2014_2020jul', 'oos_2020aug_2026nov')}
 cols = ['baseline', 'drop_2017', 'floor_10m', 'equal_weight', 'terciles', 'returns_winsorized_1_99', 'delist_minus100', 'no_stablecoins']
 lab = {'baseline': 'Base', 'drop_2017': 'No 2017', 'floor_10m': '$10M floor', 'equal_weight': 'Equal weight', 'terciles': 'Terciles',
-       'returns_winsorized_1_99': 'Returns capped 1/99%', 'delist_minus100': 'Dead coins -100%', 'no_stablecoins': 'No stablecoins'}
+       'returns_winsorized_1_99': 'Returns capped 1/99%', 'delist_minus100': 'Dead coins -100%', 'no_stablecoins': 'No stablecoins',
+       'with_stablecoins': 'Stablecoins kept'}
+cols_oos = [c for c in cols if c not in ('drop_2017', 'no_stablecoins')] + ['with_stablecoins']
 for k in V:
+    cols_k = cols if k.startswith('jf') else cols_oos
     P_ = V[k].pivot(index='strategy', columns='variant', values='t')
-    out += [f'## T7{"a" if k.startswith("jf") else "b"}. Robustness, t-stats, {win[k]}', '', '| Strategy | ' + ' | '.join(lab[c] for c in cols) + ' |', '|---' * (len(cols) + 1) + '|']
+    out += [f'## T7{"a" if k.startswith("jf") else "b"}. Robustness, t-stats, {win[k]}', '', '| Strategy | ' + ' | '.join(lab[c] for c in cols_k) + ' |', '|---' * (len(cols_k) + 1) + '|']
     for c in ('MCAP', 'r2_0', 'r3_0', 'r4_0', 'r4_1'):
-        out.append(f'| {NAMES[c]} | ' + ' | '.join(tt(P_.loc[c, x]) for x in cols) + ' |')
+        out.append(f'| {NAMES[c]} | ' + ' | '.join(tt(P_.loc[c, x]) for x in cols_k) + ' |')
     out.append('')
 
 # T8 tradable test
@@ -86,10 +109,10 @@ o = T[T.window == 'oos_2020aug_2026nov']
 g = o[o.costs == 'fee_only'].set_index('strategy')
 n10 = o[o.costs == 'fee_10bp'].set_index('strategy'); nar = o[o.costs == 'fee_ar'].set_index('strategy')
 out += ['## T8. Tradable universe, Aug 2020-Nov 2026: long the good quintile (spot), short the bad quintile (Binance perps), weekly', '',
-        '| Strategy | Gross (t) | Turnover per week | Break-even cost per side | Net: fees only (t) | Net: fees + 10 bp half-spread (t) | Net: fees + daily-bar spread estimate |', '|---|---|---|---|---|---|---|']
+        '| Strategy | Gross (t; Newey-West t) | Turnover per week | Break-even cost per side | Net: fees only (t) | Net: fees + 10 bp half-spread (t; Newey-West t) | Net: fees + daily-bar spread estimate |', '|---|---|---|---|---|---|---|']
 for c in TEN:
-    out.append(f"| {NAMES[c]} | {pct(g.loc[c].ls_gross_mean, 2)} ({tt(g.loc[c].ls_gross_t)}) | {g.loc[c].turnover_total:.2f} | {pct(g.loc[c].breakeven_cost_one_side, 2)} | "
-               f"{pct(g.loc[c].ls_net_mean, 2)} ({tt(g.loc[c].ls_net_t)}) | {pct(n10.loc[c].ls_net_mean, 2)} ({tt(n10.loc[c].ls_net_t)}) | {pct(nar.loc[c].ls_net_mean, 2)} |")
+    out.append(f"| {NAMES[c]} | {pct(g.loc[c].ls_gross_mean, 2)} ({tt(g.loc[c].ls_gross_t)}; {tt(g.loc[c].ls_gross_t_nw)}) | {g.loc[c].turnover_total:.2f} | {pct(g.loc[c].breakeven_cost_one_side, 2)} | "
+               f"{pct(g.loc[c].ls_net_mean, 2)} ({tt(g.loc[c].ls_net_t)}) | {pct(n10.loc[c].ls_net_mean, 2)} ({tt(n10.loc[c].ls_net_t)}; {tt(n10.loc[c].ls_net_t_nw)}) | {pct(nar.loc[c].ls_net_mean, 2)} |")
 out += ['', f"Average coins in the long leg: {g.ls_gross_mean.index.map(lambda c: g.loc[c].avg_long_coins).to_series().median():.0f}. Net returns include funding paid or earned by the perp short.", '']
 sc = pd.read_csv(f'{R}/tradable/spread_check.csv')
 out += [f"Spread check on {len(sc)} Binance perp coin-samples (Jun 2021, Jun 2023, Jun 2025): measured half-spread median {sc.measured_half_spread_bps.median():.1f} bp, "
@@ -135,3 +158,17 @@ for c in TEN:
     x = Mx[Mx.strategy == c].set_index('window')
     o3.append(f"| {NAMES[c]} | {pct(x.loc['draft_2014_2018'].mde80)} | {pct(x.loc['jf_2014_2020jul'].mde80)} | {pct(x.loc['oos_2020aug_2026nov'].mde80)} | {pct(x.loc['draft_2014_2018'].paper)} |")
 open(f'{R}/review_tables.md', 'a').write('\n' + '\n'.join(o3) + '\n'); print('\n'.join(o3))
+
+# A1 all 26 sorts, paper vs ours, three windows
+from analysis import CHARS
+FULL = {'MCAP': 'Size (market cap)', 'PRC': 'Price', 'MAXDPRC': 'Max daily price', 'AGE': 'Coin age', 'r1_0': '1-week momentum', 'r2_0': '2-week momentum',
+        'r3_0': '3-week momentum', 'r4_0': '4-week momentum', 'r4_1': '1-to-4-week momentum', 'r8_0': '8-week momentum', 'r16_0': '16-week momentum',
+        'r50_0': '50-week momentum', 'r100_0': '100-week momentum', 'VOL': 'Volume', 'PRCVOL': 'Dollar volume', 'VOLSCALED': 'Scaled volume',
+        'BETA': 'Beta', 'BETA2': 'Beta squared', 'IDIOVOL': 'Idiosyncratic volatility', 'RETVOL': 'Return volatility', 'RETSKEW': 'Return skewness',
+        'RETKURT': 'Return kurtosis', 'MAXRET': 'Max daily return', 'DELAY': 'Price delay', 'STDPRCVOL': 'Volatility of dollar volume', 'DAMIHUD': 'Amihud illiquidity'}
+oa = ['## A1. All 26 long-short sorts: weekly return (t-stat)', '', '| Sort | Paper, draft 2014-2018 | Ours, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |', '|---|---|---|---|---|']
+for c in CHARS:
+    p = S['draft_2014_2018'].loc[c]
+    paper = f"{pct(p.paper_ls_mean)} ({tt(p.paper_ls_t)})" if not pd.isna(p.paper_ls_mean) else (f"{pct(p.slides_ls_mean)} (slides)" if not pd.isna(p.slides_ls_mean) else '')
+    oa.append(f"| {FULL[c]} | {paper} | " + ' | '.join(f"{pct(S[k].loc[c].ls_mean)} ({tt(S[k].loc[c].ls_t)})" for k in win) + ' |')
+open(f'{R}/review_tables.md', 'a').write('\n' + '\n'.join(oa) + '\n'); print('\n'.join(oa))

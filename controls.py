@@ -14,11 +14,13 @@ from replicate_windows import WINDOWS, ret_end
 P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/controls'; os.makedirs(R, exist_ok=True)
 N_PLACEBO, N_POWER = 500, 200
 DELTAS = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.04]
-w = pd.read_parquet(f'{P}/weekly_last.parquet', columns=['coin_id', 't', 'univ', 'ret', 'rf_next', 'market_cap'])
+from universe import drop_stables_oos
+w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_last.parquet', columns=['coin_id', 't', 'univ', 'ret', 'rf_next', 'market_cap']))
 tr = pd.read_parquet(f'{P}/tradable.parquet', columns=['coin_id', 't', 'tradable'])
 w = w[w.univ & w.ret.notna()].merge(tr, on=['coin_id', 't'], how='left'); w['tradable'] = w.tradable.fillna(False).astype(bool)
 w['xr'] = w.ret - w.rf_next
-rng = np.random.default_rng(20261215)
+SEED = 20261215
+rng = None   # set per (universe, window) below, so each cell's draws do not depend on the cells run before it
 
 
 def prep(d):
@@ -50,6 +52,7 @@ for uni in ('full', 'tradable'):
     for name, (a, b) in WINDOWS.items():
         e = ret_end.reindex(d.t).values
         A = prep(d[(e >= np.datetime64(a)) & (e <= np.datetime64(b))])
+        rng = np.random.default_rng([SEED, ('full', 'tradable').index(uni), list(WINDOWS).index(name)])
         if len(A['starts']) < 52: continue
         tp = np.array([tstat(ls_series(A)) for _ in range(N_PLACEBO)])
         r = {'universe': uni, 'window': name, 'weeks': len(A['starts']), 'avg_coins': A['n'] / len(A['starts']),

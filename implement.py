@@ -77,7 +77,8 @@ def summary(o, col):
 
 if __name__ == '__main__':
     from replicate_windows import WINDOWS, window
-    w = pd.read_parquet(f'{P}/weekly_last.parquet'); tr = pd.read_parquet(f'{P}/tradable.parquet')
+    from universe import drop_stables_oos
+    w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_last.parquet')); tr = pd.read_parquet(f'{P}/tradable.parquet')
     R = os.environ.get('LTW_TRAD_OUT', '/home/daru/research_reviews/ltw_2022/results/tradable'); os.makedirs(R, exist_ok=True)
     rows = []
     for costs in ('fee_only', 'fee_10bp', 'fee_ar'):
@@ -90,7 +91,7 @@ if __name__ == '__main__':
                 r = {'strategy': c, 'window': name, 'costs': costs, 'avg_long_coins': x.n_long.mean(),
                      'share_weeks_perp_short': (x.short_leg == 'perp_quintile').mean()}
                 for col in ('long_gross', 'long_net', 'long_minus_btc_gross', 'ls_gross', 'ls_net'):
-                    sm = summary(x, col); r[f'{col}_mean'] = sm['mean']; r[f'{col}_t'] = sm['t']
+                    sm = summary(x, col); r[f'{col}_mean'] = sm['mean']; r[f'{col}_t'] = sm['t']; r[f'{col}_t_nw'] = sm['t_nw']
                 r['turnover_total'] = x.turnover_total.mean()
                 r['breakeven_cost_one_side'] = r['ls_gross_mean'] / r['turnover_total'] if r['turnover_total'] else np.nan
                 rows.append(r)

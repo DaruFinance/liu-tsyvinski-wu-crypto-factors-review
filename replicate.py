@@ -8,7 +8,8 @@ P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
 DELIST = sys.argv[1] if len(sys.argv) > 1 else 'last'
 TAG = sys.argv[2] if len(sys.argv) > 2 else f'main_{DELIST}'
 R = f'/home/daru/research_reviews/ltw_2022/results/{TAG}'; os.makedirs(R, exist_ok=True)
-w = pd.read_parquet(f'{P}/weekly_{DELIST}.parquet'); wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
+from universe import drop_stables_oos
+w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_{DELIST}.parquet')); wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
 from replicate_windows import WINDOWS, window, ret_end
 WINDOWS = {k: v for k, v in WINDOWS.items() if not k.startswith('tradable')}
 tr = pd.read_parquet(f'{P}/tradable.parquet')[['coin_id', 't', 'usd_kcb']]
@@ -41,6 +42,7 @@ for name, (a, b) in WINDOWS.items():
     S = pd.concat(sp); S.to_csv(f'{R}/{name}_spanning.csv', index=False)
     md += ['### Spanning: LS alphas under 1-, 2- and 3-factor models\n', S[['strategy', 'model', 'alpha', 't_alpha', 'r2', 'n_weeks']].round(4).to_markdown(index=False), '\n']
     ds = double_sort_mom(w[ret_end.reindex(w.t).between(a, b).values])
+    pd.DataFrame([{'half': k, 'ls_mean': v[0], 'ls_t': v[1], 'weeks': v[2]} for k, v in ds.items()]).to_csv(f'{R}/{name}_mom_by_size.csv', index=False)
     md += [f'### Momentum by size half (r3_0 quintile LS): below median {ds["below_median"][0]:.4f} (t {ds["below_median"][1]:.2f}), '
            f'above median {ds["above_median"][0]:.4f} (t {ds["above_median"][1]:.2f}); paper: 0.006 (n.s.) and 0.042 (sig.)\n']
     ex = []
@@ -52,6 +54,7 @@ for name, (a, b) in WINDOWS.items():
     sb = []
     for c, g in (('MCAP', 1), ('PRC', 1), ('MAXDPRC', 1), ('PRCVOL', 1), ('STDPRCVOL', 1), ('r1_0', 5), ('r2_0', 5), ('r3_0', 5), ('r4_0', 5), ('r4_1', 5)):
         x = window(short_btc(w, c, g).to_frame(), a, b).iloc[:, 0]; sb.append({'strategy': x.name, 'mean': x.mean(), 't': tstat(x), 'weeks': x.notna().sum()})
+    pd.DataFrame(sb).to_csv(f'{R}/{name}_short_btc.csv', index=False)
     md += ['### Long the good quintile, short Bitcoin\n', pd.DataFrame(sb).round(4).to_markdown(index=False), '\n']
 F_all.to_parquet(f'{R}/factors_weekly.parquet')
 open(f'{R}/report.md', 'w').write('\n'.join(md)); print('\n'.join(md)[:6000])

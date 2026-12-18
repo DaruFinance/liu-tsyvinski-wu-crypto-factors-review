@@ -5,7 +5,8 @@ from replicate_windows import WINDOWS, window
 import mt
 
 P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/robust'; os.makedirs(R, exist_ok=True)
-w = pd.read_parquet(f'{P}/weekly_last.parquet'); wm = pd.read_parquet(f'{P}/weekly_m100.parquet')
+from universe import drop_stables_oos
+w_raw = pd.read_parquet(f'{P}/weekly_last.parquet'); w = drop_stables_oos(w_raw); wm = drop_stables_oos(pd.read_parquet(f'{P}/weekly_m100.parquet'))
 STABLES = set(open('/home/daru/research_reviews/ltw_2022/stablecoins.txt').read().split())
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
 def winsor_ret(d):
@@ -29,6 +30,7 @@ for name, (a, b) in WINDOWS.items():
         'floor_10m': lambda c: sort_portfolios(w.assign(univ=w.univ & (w.market_cap > 1e7)), c).LS,
         'delist_minus100': lambda c: sort_portfolios(wm, c).LS,
         'no_stablecoins': lambda c: sort_portfolios(w.assign(univ=w.univ & ~w.coin_id.isin(STABLES)), c).LS,
+        'with_stablecoins': lambda c: sort_portfolios(w_raw, c).LS,     # the pre-fix universe (stablecoins kept after Jul 2020 too)
         'drop_2017': lambda c: (lambda s: s[(wk.week_end.reindex(s.index).dt.year != 2017).values])(sort_portfolios(w, c).LS),
         'returns_winsorized_1_99': lambda c: sort_portfolios(winsor_ret(w), c).LS,
     }

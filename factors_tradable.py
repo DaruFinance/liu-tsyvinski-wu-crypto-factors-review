@@ -10,7 +10,8 @@ from analysis import factors, tstat
 from replicate_windows import WINDOWS, window
 
 P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/factors'; os.makedirs(R, exist_ok=True)
-w = pd.read_parquet(f'{P}/weekly_last.parquet'); tr = pd.read_parquet(f'{P}/tradable.parquet')
+from universe import drop_stables_oos
+w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_last.parquet')); tr = pd.read_parquet(f'{P}/tradable.parquet')
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
 F = factors(w).add_suffix('_paper')
 I.COSTS = 'fee_10bp'
