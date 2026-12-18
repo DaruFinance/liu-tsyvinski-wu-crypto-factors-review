@@ -28,6 +28,7 @@ out = F.join(pd.DataFrame({'CMKT_tradable': mk, 'CSMB_tradable_gross': sz.ls_gro
 out.insert(0, 'return_week_end', wk.week_end.shift(-1).reindex(out.index).values)
 out.insert(0, 'formation_week_end', wk.week_end.reindex(out.index).values)
 out = out[out.formation_week_end >= '2016-12-25']
+out = out[out.return_week_end.notna()]   # the last formation week has no return week yet
 out.to_csv(f'{R}/factors_weekly.csv', index_label='t')
 rows = []
 for name, (a, b) in WINDOWS.items():

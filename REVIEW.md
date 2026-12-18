@@ -98,10 +98,10 @@ The direction matches, but in the paper's own sample the above-median spread is 
 | 3-week momentum | 0.1% (0.13) | 0.4% (0.57) | -0.7% (-1.74) |
 | 4-week momentum | 1.5% (1.29) | 1.4% (1.51) | 0.0% (0.12) |
 
-The three-factor model leaves no significant alpha in 2014-2018, as the paper says. Two caveats apply:
+The three-factor model leaves no significant alpha in 2014-2018, as the paper says. Three points:
 - **Much of that spanning is mechanical:** CSMB is itself a market-cap sort, and CMOM is itself a 3-week momentum sort, so each "explains" a strategy it overlaps with by construction. The size sort on CSMB has an R² of 0.67 in 2014-2018 and 0.90 after 2020.
 - **There is little to explain:** in 2014-2018 eight of the ten strategies, and CSMB and CMOM themselves, are not significant on their own.
-- **One alpha survives:** 2-week momentum keeps a significant alpha through July 2020 (2.4%, t 2.32).
+- **Two alphas survive:** 2-week momentum keeps a significant alpha through July 2020 (2.4%, t 2.32), and after 2020 the size strategy keeps a small one (-0.2% a week, t -2.17).
 
 **The momentum factor's in-sample strength is early.** CMOM earns 3.37% a week in 2014-2016 (t 2.13), then -0.55% in 2017-2018 (t -0.27) and 0.13% from 2017 to July 2020 (t 0.10).
 
