@@ -2,3 +2,23 @@ __pycache__/
 *.log
 *.pid
 results/test3000/
+
+# Data stays outside the repo (LTW_DATA, default /mnt/f/ltw_2022): CoinGecko pulls, exchange candles, panels.
+# Only the aggregated outputs under results/ are tracked.
+/coingecko/
+/panel*/
+/ref/
+/data/
+*_spot_1d/
+*.zip
+*.json
+!results/**/*.json
+REVIEW.md.*.json
+*.pdf
+*.txt
+!stablecoins.txt
+!requirements.txt
+/*.parquet
+/*.csv
+.env
+.coingecko_key

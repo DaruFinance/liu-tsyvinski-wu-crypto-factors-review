@@ -1,0 +1,7 @@
+pandas>=2.3
+numpy>=2.2
+pyarrow>=24
+duckdb>=1.5
+scipy>=1.15
+requests>=2.32
+pymupdf>=1.27  # only pdf2txt.py
