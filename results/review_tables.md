@@ -36,21 +36,22 @@ Not in the paper's ten, significant out of sample: Return volatility -1.5% (t -2
 | Below median | 0.6% (not significant) | -1.5% (-0.61) | -2.3% (-1.27) | -1.1% (-2.47) |
 
 Paper column: 2019 draft, section 5.2 (the draft gives no t-stats for this test).
+Above-median test, 2014-2018: standard error 1.4%; premium caught 80% of the time 3.8%; the paper's 4.2% is 1.8 standard errors above this review's estimate.
 
 ## T2c. Long the good quintile, short Bitcoin: weekly return (t-stat)
 
-| Strategy | Paper, draft 2014-2018 | Ours, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
-|---|---|---|---|---|
-| Size (market cap) | 3.4% (2.42) | 2.0% (1.93) | 1.5% (1.88) | 0.0% (0.13) |
-| Price | 3.9% (2.29) | 3.7% (1.65) | 2.5% (1.46) | 0.4% (0.65) |
-| Max daily price | 4.0% (2.36) | 3.9% (1.75) | 2.7% (1.56) | 0.4% (0.56) |
-| 1-week momentum | 0.9% (0.69) | 0.2% (0.16) | 0.3% (0.26) | 0.1% (0.19) |
-| 2-week momentum | 1.8% (1.50) | 1.4% (1.01) | 1.4% (1.31) | 0.1% (0.30) |
-| 3-week momentum | 3.0% (2.25) | 0.9% (0.81) | 0.9% (0.98) | 0.2% (0.36) |
-| 4-week momentum | 1.4% (1.20) | 1.2% (0.97) | 1.0% (0.97) | 0.2% (0.53) |
-| 1-to-4-week momentum |  | 0.4% (0.36) | -0.1% (-0.11) | -0.2% (-0.54) |
-| Dollar volume | 3.2% (1.90) | 3.9% (1.05) | 2.5% (0.87) | -0.7% (-1.77) |
-| Volatility of dollar volume | 3.0% (2.11) | 0.5% (0.25) | -0.2% (-0.12) | -0.8% (-1.86) |
+| Strategy | Paper, draft 2014-2018 | Ours, 2014-2018 | Caught 80% of the time, 2014-2018 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
+|---|---|---|---|---|---|
+| Size (market cap) | 3.4% (2.42) | 2.0% (1.93) | 2.9% | 1.5% (1.88) | 0.0% (0.13) |
+| Price | 3.9% (2.29) | 3.7% (1.65) | 6.2% | 2.5% (1.46) | 0.4% (0.65) |
+| Max daily price | 4.0% (2.36) | 3.9% (1.75) | 6.2% | 2.7% (1.56) | 0.4% (0.56) |
+| 1-week momentum | 0.9% (0.69) | 0.2% (0.16) | 3.9% | 0.3% (0.26) | 0.1% (0.19) |
+| 2-week momentum | 1.8% (1.50) | 1.4% (1.01) | 3.9% | 1.4% (1.31) | 0.1% (0.30) |
+| 3-week momentum | 3.0% (2.25) | 0.9% (0.81) | 3.2% | 0.9% (0.98) | 0.2% (0.36) |
+| 4-week momentum | 1.4% (1.20) | 1.2% (0.97) | 3.5% | 1.0% (0.97) | 0.2% (0.53) |
+| 1-to-4-week momentum |  | 0.4% (0.36) | 3.0% | -0.1% (-0.11) | -0.2% (-0.54) |
+| Dollar volume | 3.2% (1.90) | 3.9% (1.05) | 10.4% | 2.5% (0.87) | -0.7% (-1.77) |
+| Volatility of dollar volume | 3.0% (2.11) | 0.5% (0.25) | 5.3% | -0.2% (-0.12) | -0.8% (-1.86) |
 
 Paper column: 2019 draft, Table 12 (gross; Bitcoin could not be shorted in this review's data before September 2019, so these are paper-style gross spreads).
 
@@ -61,6 +62,10 @@ Paper column: 2019 draft, Table 12 (gross; Bitcoin could not be shorted in this 
 | CMKT | 1.2% (1.69) | 1.2% (2.11) | 0.7% (1.47) |
 | CSMB | 1.7% (1.91) | 1.3% (1.84) | -0.1% (-0.34) |
 | CMOM | 1.8% (1.43) | 1.6% (1.65) | 1.4% (3.09) |
+CMOM, return weeks 2014-01-01 to 2016-12-31: 3.37% a week (t 2.13, 156 weeks).
+CMOM, return weeks 2017-01-01 to 2018-12-31: -0.55% a week (t -0.27, 104 weeks).
+CMOM, return weeks 2017-01-01 to 2020-07-31: 0.13% a week (t 0.10, 186 weeks).
+CMOM without cleaning rule R3, Aug 2020-Nov 2026: 1.02% a week (t 1.96).
 
 ## T4. Alpha left after the three-factor model (t-stat)
 
@@ -79,15 +84,15 @@ Paper column: 2019 draft, Table 12 (gross; Bitcoin could not be shorted in this 
 
 ## T5. The authors' own exchange test, rebuilt day by day (coins with a USD pair on Kraken, Coinbase or Bitfinex)
 
-| Strategy | Authors (slides, to Jun 2019) | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
-|---|---|---|---|
-| Size (market cap) | -2.2% | -1.3% (-0.61) | -0.2% (-0.46) |
-| 1-week momentum | 6.1% | 1.4% (0.92) | 0.3% (0.65) |
-| 2-week momentum | 5.3% | 2.7% (2.30) | 1.0% (1.89) |
-| 3-week momentum | 4.0% | 2.2% (1.72) | 0.6% (1.20) |
-| 4-week momentum | 4.6% | 1.9% (1.50) | 0.7% (1.34) |
+| Strategy | Authors (slides, to Jun 2019) | Ours, 2014-Jun 2019 | Ours, 2014-Jul 2020 | Ours, Aug 2020-Nov 2026 |
+|---|---|---|---|---|
+| Size (market cap) | -2.2% | -1.5% (-0.54) | -1.3% (-0.61) | -0.2% (-0.46) |
+| 1-week momentum | 6.1% | 1.0% (0.49) | 1.4% (0.92) | 0.3% (0.65) |
+| 2-week momentum | 5.3% | 2.8% (1.83) | 2.7% (2.30) | 1.0% (1.89) |
+| 3-week momentum | 4.0% | 2.3% (1.32) | 2.2% (1.72) | 0.6% (1.20) |
+| 4-week momentum | 4.6% | 2.3% (1.30) | 1.9% (1.50) | 0.7% (1.34) |
 
-Average coins in the subset per week: 43 (2014-Jul 2020), 329 (after).
+Average coins in the subset per week: 34 (2014-Jun 2019), 43 (2014-Jul 2020), 329 (after).
 
 ## T6. After correcting for the number of tests (26 sorts)
 
@@ -96,6 +101,8 @@ Average coins in the subset per week: 43 (2014-Jul 2020), 329 (after).
 | Draft sample 2014-2018 | Size (market cap), 2-week momentum, Return volatility | none | none | none | 0.09 |
 | Published sample 2014-Jul 2020 | Size (market cap), 2-week momentum, 4-week momentum, Return volatility | none | none | 2-week momentum | 0.13 |
 | New data Aug 2020-Nov 2026 | Coin age, 1-week momentum, 4-week momentum, 1-to-4-week momentum, Return volatility | Coin age | none | Coin age | 0.53 |
+
+Romano-Wolf runs on the weeks where all 26 series exist: 163 of 260 (Draft sample 2014-2018), 245 of 342 (Published sample 2014-Jul 2020), 329 of 329 (New data Aug 2020-Nov 2026).
 
 ## T7a. Robustness, t-stats, Published sample 2014-Jul 2020
 
@@ -119,18 +126,18 @@ Average coins in the subset per week: 43 (2014-Jul 2020), 329 (after).
 
 ## T8. Tradable universe, Aug 2020-Nov 2026: long the good quintile (spot), short the bad quintile (Binance perps), weekly
 
-| Strategy | Gross (t; Newey-West t) | Turnover per week | Break-even cost per side | Net: fees only (t) | Net: fees + 10 bp half-spread (t; Newey-West t) | Net: fees + daily-bar spread estimate |
+| Strategy | Gross (t; Newey-West t) | Turnover per week | Break-even cost per side | Net: fees only (t; Newey-West t) | Net: fees + 10 bp half-spread (t; Newey-West t) | Net: fees + daily-bar spread estimate |
 |---|---|---|---|---|---|---|
-| Size (market cap) | 0.31% (0.76; 0.64) | 0.23 | 1.35% | 0.47% (1.14) | 0.45% (1.08; 0.90) | 0.15% |
-| Price | 0.40% (0.72; 0.56) | 0.11 | 3.62% | 0.59% (1.05) | 0.58% (1.03; 0.78) | 0.45% |
-| Max daily price | 0.42% (0.73; 0.57) | 0.11 | 4.00% | 0.61% (1.04) | 0.60% (1.03; 0.79) | 0.48% |
-| 1-week momentum | 0.22% (0.44; 0.48) | 3.47 | 0.06% | 0.05% (0.10) | -0.30% (-0.58; -0.62) | -3.55% |
-| 2-week momentum | 0.89% (1.71; 1.82) | 2.72 | 0.33% | 0.78% (1.49) | 0.50% (0.97; 0.98) | -2.01% |
-| 3-week momentum | 0.81% (1.62; 1.67) | 2.42 | 0.33% | 0.71% (1.42) | 0.47% (0.93; 0.92) | -1.74% |
-| 4-week momentum | 1.05% (2.06; 2.36) | 2.09 | 0.50% | 0.98% (1.91) | 0.77% (1.51; 1.65) | -1.11% |
-| 1-to-4-week momentum | 0.36% (0.76; 0.80) | 2.44 | 0.15% | 0.28% (0.59) | 0.04% (0.08; 0.08) | -2.16% |
-| Dollar volume | -0.17% (-0.58; -0.50) | 0.53 | -0.31% | -0.09% (-0.33) | -0.15% (-0.51; -0.42) | -0.68% |
-| Volatility of dollar volume | -0.24% (-0.77; -0.65) | 0.80 | -0.30% | -0.23% (-0.73) | -0.31% (-0.99; -0.80) | -1.10% |
+| Size (market cap) | 0.31% (0.76; 0.64) | 0.23 | 1.35% | 0.47% (1.14; 0.94) | 0.45% (1.08; 0.90) | 0.15% |
+| Price | 0.40% (0.72; 0.56) | 0.11 | 3.62% | 0.59% (1.05; 0.80) | 0.58% (1.03; 0.78) | 0.45% |
+| Max daily price | 0.42% (0.73; 0.57) | 0.11 | 4.00% | 0.61% (1.04; 0.80) | 0.60% (1.03; 0.79) | 0.48% |
+| 1-week momentum | 0.22% (0.44; 0.48) | 3.47 | 0.06% | 0.05% (0.10; 0.10) | -0.30% (-0.58; -0.62) | -3.55% |
+| 2-week momentum | 0.89% (1.71; 1.82) | 2.72 | 0.33% | 0.78% (1.49; 1.52) | 0.50% (0.97; 0.98) | -2.01% |
+| 3-week momentum | 0.81% (1.62; 1.67) | 2.42 | 0.33% | 0.71% (1.42; 1.41) | 0.47% (0.93; 0.92) | -1.74% |
+| 4-week momentum | 1.05% (2.06; 2.36) | 2.09 | 0.50% | 0.98% (1.91; 2.10) | 0.77% (1.51; 1.65) | -1.11% |
+| 1-to-4-week momentum | 0.36% (0.76; 0.80) | 2.44 | 0.15% | 0.28% (0.59; 0.61) | 0.04% (0.08; 0.08) | -2.16% |
+| Dollar volume | -0.17% (-0.58; -0.50) | 0.53 | -0.31% | -0.09% (-0.33; -0.27) | -0.15% (-0.51; -0.42) | -0.68% |
+| Volatility of dollar volume | -0.24% (-0.77; -0.65) | 0.80 | -0.30% | -0.23% (-0.73; -0.59) | -0.31% (-0.99; -0.80) | -1.10% |
 
 Average coins in the long leg: 94. Net returns include funding paid or earned by the perp short.
 
@@ -153,6 +160,7 @@ Vendor-error filter: {'R1_mcap_above_btc': 34, 'R3_spike_reverts_days': 207811, 
 | Strategy | 2014-Jul 2020, with / without | Aug 2020-Nov 2026, with / without | Tradable gross, with / without | Tradable net (fees + 10 bp), with / without |
 |---|---|---|---|---|
 | Size (market cap) | -2.18 / -2.63 | -0.43 / -1.40 | 0.76 / 1.07 | 0.45% / 0.64% |
+| 1-week momentum | 1.74 / 0.82 | 2.18 / 0.60 | 0.44 / 0.40 | -0.30% / -0.32% |
 | 2-week momentum | 3.08 / 1.98 | 1.19 / -0.01 | 1.71 / 1.57 | 0.50% / 0.46% |
 | 3-week momentum | 1.61 / 0.61 | 1.56 / 0.63 | 1.62 / 1.53 | 0.47% / 0.43% |
 | 4-week momentum | 2.04 / 1.62 | 2.45 / 1.23 | 2.06 / 2.06 | 0.77% / 0.78% |

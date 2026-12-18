@@ -4,7 +4,7 @@ from replicate_windows import WINDOWS, window
 from analysis import tstat
 
 R = '/home/daru/research_reviews/ltw_2022/results'; P = '/mnt/f/ltw_2022/panel'
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/daru/daru-site-review-a/data/research-review/ltw-crypto-factors.json'
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/daru/daru-finance-site/data/research-review/ltw-crypto-factors.json'
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t').week_end
 ret_end = wk.shift(-1)
 r4 = lambda x: None if pd.isna(x) else round(float(x), 5)
@@ -33,7 +33,8 @@ D['mde'] = {k: [{'key': c, 'mde': r4(M[(M.window == k) & (M.strategy == c)].mde8
 D['variants'] = {}
 for k in ('jf_2014_2020jul', 'oos_2020aug_2026nov'):
     V = pd.read_csv(f'{R}/robust/{k}_variants.csv').pivot(index='strategy', columns='variant', values='t')
-    cols = ['baseline', 'drop_2017', 'floor_10m', 'equal_weight', 'terciles', 'returns_winsorized_1_99', 'delist_minus100', 'no_stablecoins']
+    cols = ['baseline', 'drop_2017', 'floor_10m', 'equal_weight', 'terciles', 'returns_winsorized_1_99', 'delist_minus100', 'no_stablecoins'] if k.startswith('jf') else \
+           ['baseline', 'floor_10m', 'equal_weight', 'terciles', 'returns_winsorized_1_99', 'delist_minus100', 'with_stablecoins']
     D['variants'][k] = {'rows': TEN, 'cols': cols, 'matrix': [[r4(V.loc[c, x]) for x in cols] for c in TEN]}
 D['tradable'] = {}
 for c in ('r4_0', 'r2_0', 'MCAP'):
