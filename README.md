@@ -9,7 +9,7 @@ The code rebuilds the paper's weekly coin panel from CoinGecko, recomputes the 2
 - runs placebo and planted-premium controls and the minimum detectable effect per strategy, so a null result can be read against the power of the test;
 - rebuilds each strategy with coins that actually traded on Binance, Kraken, Bitfinex or Coinbase, perpetual shorts, funding and costs (fees, measured spreads, break-even cost).
 
-`REVIEW.md` is the write-up. `results/` holds the aggregated outputs it cites (portfolio and factor returns, t-statistics, tables). No coin-level market data is in the repository.
+`REVIEW.md` is the write-up. `results/` holds the aggregated outputs it cites (portfolio and factor returns, t-statistics, tables). The repository holds no raw market data. The one coin-level table, `results/tradable/spread_check.csv`, lists the 75 coin-months of the spread check with their market cap from CoinGecko.
 
 ## Data
 
@@ -63,3 +63,7 @@ Peak memory is about 20 GB (in `chars.py`); a full rerun from the panel takes ab
 ## License
 
 MIT, see `LICENSE`.
+
+## Data attribution
+
+Price, market cap and volume data: [CoinGecko](https://www.coingecko.com). Exchange data: the public archives and APIs of Binance, Coinbase, Bitfinex and Kraken listed above.
