@@ -1,6 +1,7 @@
 """Daily candles for every USD- or BTC-quoted Coinbase product, including ones no longer trading. One connection, resumable."""
 import requests, time, os, sys, json, datetime as D, pandas as pd
-OUT='/mnt/f/ltw_2022/coinbase_spot_1d'; os.makedirs(OUT,exist_ok=True); S=requests.Session(); S.headers['User-Agent']='research-client'
+from paths import DATA
+OUT=f'{DATA}/coinbase_spot_1d'; os.makedirs(OUT,exist_ok=True); S=requests.Session(); S.headers['User-Agent']='research-client'
 A='https://api.exchange.coinbase.com/products'
 def get(u,**q):
     for k in range(6):

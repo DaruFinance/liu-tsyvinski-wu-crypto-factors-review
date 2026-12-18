@@ -1,7 +1,8 @@
 """Smallest weekly premium each strategy's own test catches 80% of the time: 2.8 x the standard error of its weekly
 long-short spread (1.96 + 0.84). controls.py checks the rule against simulated planted premiums."""
 import pandas as pd
-R = '/home/daru/research_reviews/ltw_2022/results'
+from paths import HERE
+R = f'{HERE}/results'
 TEN = ['MCAP', 'PRC', 'MAXDPRC', 'r1_0', 'r2_0', 'r3_0', 'r4_0', 'r4_1', 'PRCVOL', 'STDPRCVOL']
 rows = []
 for k in ('draft_2014_2018', 'jf_2014_2020jul', 'oos_2020aug_2026nov'):

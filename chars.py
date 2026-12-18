@@ -7,13 +7,14 @@ Output: panel/weekly.parquet (one row per coin-week: chars at formation week t, 
 Everything at formation week t uses data up to the last day of week t only.
 """
 import numpy as np, pandas as pd, sys, os
+from paths import DATA
 
-P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
+P = os.environ.get('LTW_PANEL', f'{DATA}/panel')
 MIN_REG_DAYS = 60          # daily obs needed in the 365-day window for BETA / IDIOVOL / DELAY (not stated in paper)
 
 
 def rf_weekly(weeks):
-    rf = pd.read_parquet('/mnt/f/ltw_2022/ref/rf_daily.parquet')          # columns date, rf (daily decimal, per trading day)
+    rf = pd.read_parquet(f'{DATA}/ref/rf_daily.parquet')          # columns date, rf (daily decimal, per trading day)
     cal = pd.DataFrame({'date': pd.date_range(weeks.week_end.min() - pd.Timedelta(days=9), weeks.week_end.max(), freq='D')})
     cal = cal.merge(rf, on='date', how='left')
     # Ken French RF is per trading day; spread each trading day's accrual over the calendar days until the next one
@@ -37,7 +38,7 @@ def rolling_reg(daily, weeks):
     m = d[(d.w_prev > 1e6) & d.ret_d.notna()]
     mk = (m.ret_d * m.w_prev).groupby(m.date).sum() / m.w_prev.groupby(m.date).sum()
     mk = mk.reindex(dates)
-    rf = pd.read_parquet('/mnt/f/ltw_2022/ref/rf_daily.parquet').set_index('date').rf.reindex(dates).ffill().fillna(0) * 252 / 365
+    rf = pd.read_parquet(f'{DATA}/ref/rf_daily.parquet').set_index('date').rf.reindex(dates).ffill().fillna(0) * 252 / 365
     x0 = (mk - rf).values; x1 = np.r_[np.nan, x0[:-1]]; x2 = np.r_[np.nan, np.nan, x0[:-2]]
     # only coins that are ever in the $1M universe need these
     ever = d.loc[d.market_cap > 1e6, 'coin_id'].unique(); d = d[d.coin_id.isin(ever)]

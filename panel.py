@@ -12,8 +12,9 @@ So close_date = stamp - 1 day. CoinMarketCap (the paper's source) uses the day's
 Market cap or price <= 0 is treated as MISSING (CoinGecko writes 0 and -1 where it has no value).
 """
 import duckdb, numpy as np, pandas as pd, os, sys
+from paths import DATA
 
-F = '/mnt/f/ltw_2022'
+F = DATA
 OUT = os.environ.get('LTW_PANEL', f'{F}/panel')
 
 

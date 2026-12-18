@@ -1,6 +1,7 @@
 """Every number table in the review, generated from results/ (no hand-copied numbers). Writes results/review_tables.md."""
 import json, pandas as pd, numpy as np
-R = '/home/daru/research_reviews/ltw_2022/results'; F = '/mnt/f/ltw_2022'
+from paths import DATA, HERE
+R = f'{HERE}/results'; F = f'{DATA}'
 out = []
 from decimal import Decimal, ROUND_HALF_UP
 def pct(x, d=1):  # round half up, as readers and the page's charts do

@@ -1,6 +1,7 @@
 """Daily Bitfinex candles for USD and BTC pairs: dated Wayback lists + today's list + hand-added names that died before the first full list (Oct 2018)."""
 import requests, time, os, sys, json, pandas as pd
-W='/mnt/f/ltw_2022/bitfinex_symbols_wayback.json'; OUT='/mnt/f/ltw_2022/bitfinex_spot_1d'; os.makedirs(OUT,exist_ok=True); S=requests.Session(); S.headers['User-Agent']='research-client'
+from paths import DATA
+W=f'{DATA}/bitfinex_symbols_wayback.json'; OUT=f'{DATA}/bitfinex_spot_1d'; os.makedirs(OUT,exist_ok=True); S=requests.Session(); S.headers['User-Agent']='research-client'
 def get(u,**q):
     for k in range(6):
         time.sleep(3)

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Full study, in order. Each step reads the previous step's files on F:. Stops at the first failure.
 set -e
-cd /home/daru/research_reviews/ltw_2022
+cd "$(dirname "$0")"
 step() { echo "=== $(date '+%F %T') $*"; /usr/bin/time -f "    %e s, peak %M KB" nice python3 "$@"; }
 step panel.py
 step chars.py last

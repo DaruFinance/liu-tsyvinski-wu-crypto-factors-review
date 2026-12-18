@@ -1,6 +1,7 @@
 """Dated Bitfinex symbol lists from the Wayback Machine: shows which pairs existed when, dead ones included."""
 import requests, time, json, re, os
-O='/mnt/f/ltw_2022/bitfinex_symbols_wayback.json'; S=requests.Session(); S.headers['User-Agent']='research-client'
+from paths import DATA
+O=f'{DATA}/bitfinex_symbols_wayback.json'; S=requests.Session(); S.headers['User-Agent']='research-client'
 def get(u, **q):
     for k in range(4):
         try:

@@ -2,7 +2,8 @@
 rule_2p8se: 2.8 x the standard error implied by the 50% crossing (50% power at 1.96 SE);
 simulated_80pct: the 80% crossing, by linear interpolation of the planted-premium grid (0.25%-4%; capped at 4% where power never reaches 80%)."""
 import numpy as np, pandas as pd
-R = '/home/daru/research_reviews/ltw_2022/results/controls'
+from paths import HERE
+R = f'{HERE}/results/controls'
 C = pd.read_csv(f'{R}/controls.csv'); d = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.04]; rows = []
 for _, r in C.iterrows():
     p = [r[f'power_{x}'] for x in d]; se = np.interp(0.5, p, d) / 1.96

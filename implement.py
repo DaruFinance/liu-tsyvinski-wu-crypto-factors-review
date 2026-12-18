@@ -8,9 +8,10 @@ Costs per side = |change in weight| x (taker fee + half-spread). Weights drift w
 Break-even cost = gross mean / mean turnover (the one-side cost per unit traded that wipes the return out).
 """
 import sys, os, numpy as np, pandas as pd
+from paths import DATA, HERE
 from analysis import groups, tstat, nw_t
 
-P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
+P = os.environ.get('LTW_PANEL', f'{DATA}/panel')
 GOOD = {'MCAP': 1, 'PRC': 1, 'MAXDPRC': 1, 'PRCVOL': 1, 'STDPRCVOL': 1, 'r1_0': 5, 'r2_0': 5, 'r3_0': 5, 'r4_0': 5, 'r4_1': 5}
 PERP_FEE = .0005
 COSTS = os.environ.get('LTW_COSTS', 'fee_10bp')     # fee_only | fee_10bp | fee_ar (Abdi-Ranaldo from daily bars: an upper bound)
@@ -79,7 +80,7 @@ if __name__ == '__main__':
     from replicate_windows import WINDOWS, window
     from universe import drop_stables_oos
     w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_last.parquet')); tr = pd.read_parquet(f'{P}/tradable.parquet')
-    R = os.environ.get('LTW_TRAD_OUT', '/home/daru/research_reviews/ltw_2022/results/tradable'); os.makedirs(R, exist_ok=True)
+    R = os.environ.get('LTW_TRAD_OUT', f'{HERE}/results/tradable'); os.makedirs(R, exist_ok=True)
     rows = []
     for costs in ('fee_only', 'fee_10bp', 'fee_ar'):
         COSTS = costs

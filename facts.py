@@ -4,11 +4,12 @@
 - the vendor-error filter counts (clean.py log) and the share of coin-days they touch
 """
 import json, numpy as np, pandas as pd
+from paths import DATA, HERE
 from analysis import groups
 from replicate_windows import ret_end
 from universe import STABLES
 
-P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results'
+P = f'{DATA}/panel'; R = f'{HERE}/results'
 out = ['# Facts quoted in the text', '']
 w = pd.read_parquet(f'{P}/weekly_last.parquet', columns=['coin_id', 't', 'univ', 'r2_0', 'ret', 'market_cap'])
 e = ret_end.reindex(w.t).values
@@ -22,7 +23,7 @@ s['g'] = s.groupby('t').r2_0.transform(lambda v: groups(v, 5))
 s['wq'] = s.market_cap / s.groupby(['t', 'g']).market_cap.transform('sum')
 q5 = s[(s.coin_id == 'tether') & (s.g == 5)]
 out += [f'- Tether in the 2-week momentum winner quintile (with stablecoins kept): {len(q5)} of {s.t.nunique()} weeks; median weight there {q5.wq.median():.0%}; above half in {(q5.wq > .5).mean():.0%} of those weeks.']
-c = pd.read_csv('/mnt/f/ltw_2022/tradable_census_by_year.csv', index_col=0)
+c = pd.read_csv(f'{DATA}/tradable_census_by_year.csv', index_col=0)
 out += [f"- 2018, stablecoins excluded: {int(c.loc[2018, 'coingecko_univ_1m']):,} coins in the $1M universe; {int(c.loc[2018, 'coingecko_univ_and_ever_on_these_venues']):,} of them ever traded on Binance, Kraken, Bitfinex or Coinbase."]
 cl = json.load(open(f'{P}/clean_log.json'))
 n_days = len(pd.read_parquet(f'{P}/daily_clean.parquet', columns=['coin_id']))

@@ -9,7 +9,8 @@ Per coin-week (formation week t), point in time:
 Costs (one side, fraction of traded value): venue taker fee + half-spread. Funding: shorts pay -funding.
 """
 import glob, numpy as np, pandas as pd, duckdb
-F = '/mnt/f/ltw_2022'; P = f'{F}/panel'
+from paths import BINANCE_DATASET, DATA
+F = DATA; P = f'{F}/panel'
 # base-tier taker fees, assumed constant through time (an assumption, stated in the write-up; the break-even cost does not depend on it)
 FEE = {('binance', 'spot'): .0010, ('binance', 'perp'): .0005, ('bitfinex', 'spot'): .0020, ('coinbase', 'spot'): .0050, ('kraken', 'spot'): .0026}
 
@@ -48,7 +49,7 @@ def build():
     sh['shortable'] = True
     # funding over week t+1 for each perp (sum of settlements inside the holding week)
     con = duckdb.connect()
-    fq = ' union all '.join(f"select regexp_extract(filename,'funding/([^/]+)/',1) perp_pair, funding_time, funding_rate from read_parquet('/mnt/f/binance_dataset/{p}/funding/*/*.parquet', filename=true)" for p in ('1_full', '2_holdout', '3_new'))
+    fq = ' union all '.join(f"select regexp_extract(filename,'funding/([^/]+)/',1) perp_pair, funding_time, funding_rate from read_parquet('{BINANCE_DATASET}/{p}/funding/*/*.parquet', filename=true)" for p in ('1_full', '2_holdout', '3_new'))
     fu = con.execute(fq).df(); fu['date'] = pd.to_datetime(fu.funding_time, unit='ms')
     edges = pd.concat([weeks.week_end.iloc[:1] - pd.Timedelta(days=7), weeks.week_end]).reset_index(drop=True) + pd.Timedelta(days=1)
     fu['t_hold'] = np.searchsorted(edges.values, fu.date.values, side='right') - 1   # holding week index (week t+1 -> its own t)

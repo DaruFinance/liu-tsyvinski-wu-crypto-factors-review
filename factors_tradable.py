@@ -5,11 +5,12 @@
 Output: results/factors/factors_weekly.csv (+ summary). Only public signals; nothing here is a strategy of ours.
 """
 import os, numpy as np, pandas as pd
+from paths import DATA, HERE
 import implement as I
 from analysis import factors, tstat
 from replicate_windows import WINDOWS, window
 
-P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/factors'; os.makedirs(R, exist_ok=True)
+P = f'{DATA}/panel'; R = f'{HERE}/results/factors'; os.makedirs(R, exist_ok=True)
 from universe import drop_stables_oos
 w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_last.parquet')); tr = pd.read_parquet(f'{P}/tradable.parquet')
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')

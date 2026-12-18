@@ -1,6 +1,6 @@
 #!/bin/bash
 # One line per problem: a pull log not growing for 10 min while its process lives, a pull that exited, or DONE.
-cd /home/daru/research_reviews/ltw_2022 || exit 1
+cd "$(dirname "$0")" || exit 1
 declare -A said
 while true; do
   for p in ${WATCH:-pull_coingecko:pull.log pull_binance_btc_pairs:btc_pairs.log}; do

@@ -2,12 +2,13 @@
 One connection, resumable. Coins go in a fixed random order, so a partial pull is an unbiased sample.
 Nulls are kept as nulls: a missing market cap is never written as zero."""
 import json, os, random, re, sys, time, datetime as D
+from paths import DATA, coingecko_key
 import requests, pyarrow as pa, pyarrow.parquet as pq
-OUT = '/mnt/f/ltw_2022/coingecko'; API = 'https://pro-api.coingecko.com/api/v3'
+OUT = f'{DATA}/coingecko'; API = 'https://pro-api.coingecko.com/api/v3'
 T0 = int(D.datetime(2013, 12, 1, tzinfo=D.timezone.utc).timestamp())
 T1 = int(D.datetime(2026, 12, 14, tzinfo=D.timezone.utc).timestamp())
 BATCH, MAX_CALLS, KEEP_CREDITS, PACE = 250, 70000, 300000, 60 / 400
-KEY = re.search(r'COINGECKO_API_KEY=["\']?([^\s"\']+)', open('/home/daru/.coingecko_key').read()).group(1)
+KEY = coingecko_key()
 S = requests.Session(); S.headers.update({'x-cg-pro-api-key': KEY, 'User-Agent': 'research-client'})
 calls = 0; last = 0.0
 

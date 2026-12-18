@@ -1,6 +1,7 @@
 """Daily candles only, read straight out of Kraken's zip (zip CRC is checked on read)."""
 import zipfile, collections, pandas as pd
-Z = '/mnt/f/kraken_ohlcvt/Kraken_OHLCVT_Full.zip'; OUT = '/mnt/f/ltw_2022/kraken_spot_1d.parquet'
+from paths import DATA, KRAKEN_ZIP
+Z = f'{KRAKEN_ZIP}'; OUT = f'{DATA}/kraken_spot_1d.parquet'
 z = zipfile.ZipFile(Z); n = [i for i in z.namelist() if i.endswith('.csv') and '__MACOSX' not in i]
 print(len(n), 'csv files; intervals', collections.Counter(i.rsplit('_', 1)[1] for i in n))
 print('sample', n[:3]); fr = []; empty = 0

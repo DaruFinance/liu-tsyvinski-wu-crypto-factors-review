@@ -9,8 +9,9 @@ The best candidate by median |log(exchange close in USD / CoinGecko price)| over
 if that median is < 5% over >= 10 common days. BTC-quoted closes are converted with CoinGecko's BTC price.
 """
 import glob, json, re, numpy as np, pandas as pd, duckdb
+from paths import BINANCE_DATASET, DATA
 
-F = '/mnt/f/ltw_2022'
+F = f'{DATA}'
 ALIAS = {'XBT': 'BTC', 'XDG': 'DOGE', 'DSH': 'DASH', 'DRK': 'DASH', 'IOT': 'IOTA', 'QTM': 'QTUM', 'BCC': 'BCH', 'BAB': 'BCH',
          'MNA': 'MANA', 'DAT': 'DATA', 'QSH': 'QASH', 'YYW': 'YOYOW', 'SNG': 'SNGLS', 'AID': 'AIDOC', 'SPK': 'SPANK', 'TRI': 'TRIO',
          'RRT': 'RRT', 'XCH': 'XCHF', 'UST': 'USDT', 'ALG': 'ALGO', 'GNT': 'GNT', 'MIT': 'MITH', 'STJ': 'STORJ', 'POY': 'POLY',
@@ -48,7 +49,7 @@ def load():
     con = duckdb.connect(); con.execute("set threads=4")
     for kind, feed in (('spot', 'spot_klines_1d'), ('perp', 'futures_klines_1d')):
         q = ' union all '.join(f"select regexp_extract(filename,'{feed}/([^/]+)/',1) symbol, open_time, open, high, low, close, volume "
-                               f"from read_parquet('/mnt/f/binance_dataset/{p}/{feed}/*/*.parquet', filename=true)" for p in ('1_full', '2_holdout', '3_new'))
+                               f"from read_parquet('{BINANCE_DATASET}/{p}/{feed}/*/*.parquet', filename=true)" for p in ('1_full', '2_holdout', '3_new'))
         d = con.execute(q).df()
         d['open_time'] = np.where(d.open_time > 10**14, d.open_time // 1000, d.open_time)
         add('binance', kind, d, 'symbol', 'open_time', 'ms', 'open', 'high', 'low', 'close', 'volume')
@@ -66,7 +67,7 @@ def load():
 
 def build():
     v = load()
-    cg = pd.read_parquet('/mnt/f/ltw_2022/panel/daily_clean.parquet', columns=['coin_id', 'date', 'price'])
+    cg = pd.read_parquet(f'{DATA}/panel/daily_clean.parquet', columns=['coin_id', 'date', 'price'])
     btc = cg[cg.coin_id == 'bitcoin'].set_index('date').price
     v['close_usd'] = np.where(v.quote == 'USD', v.close, v.close * v.date.map(btc)) / v.mult
     v['dvol_usd'] = v.volume * v.close_usd * v.mult

@@ -6,8 +6,9 @@ of the month's file only (first hours/days of the month), to keep I/O small.
 Sample: 25 random coins with a perp, in June 2021, June 2023, June 2025, stratified by market-cap tercile.
 """
 import os, numpy as np, pandas as pd, pyarrow.parquet as pq
+from paths import BINANCE_UM_TRADES, DATA, HERE
 
-T = '/mnt/f/binance_um_trades_parquet'; P = '/mnt/f/ltw_2022/panel'
+T = f'{BINANCE_UM_TRADES}'; P = f'{DATA}/panel'
 M = pd.read_parquet(f'{P}/venue_map.parquet'); M = M[(M.venue == 'binance') & (M.kind == 'perp')]
 tr = pd.read_parquet(f'{P}/tradable.parquet'); wk = pd.read_parquet(f'{P}/weeks.parquet')
 w = pd.read_parquet(f'{P}/weekly_last.parquet', columns=['coin_id', 't', 'market_cap', 'univ'])
@@ -28,6 +29,6 @@ for ym in ('2021-06', '2023-06', '2025-06'):
         rows.append({'month': ym, 'pair': r.pair, 'coin_id': r.coin_id, 'mcap_tercile': r.terc, 'market_cap_m': r.market_cap / 1e6,
                      'trades_read': len(x), 'measured_half_spread_bps': d.mean() / 2 * 1e4 if len(d) else np.nan, 'measured_median_bps': np.median(d) / 2 * 1e4 if len(d) else np.nan,
                      'ar_daily_half_spread_bps': r.half_spread * 1e4})
-R = pd.DataFrame(rows); R.to_csv('/home/daru/research_reviews/ltw_2022/results/tradable/spread_check.csv', index=False)
+R = pd.DataFrame(rows); R.to_csv(f'{HERE}/results/tradable/spread_check.csv', index=False)
 print(R.round(1).to_string(index=False))
 print(R.groupby(['month', 'mcap_tercile'], observed=True)[['measured_half_spread_bps', 'ar_daily_half_spread_bps']].median().round(1))

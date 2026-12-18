@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-cd /home/daru/research_reviews/ltw_2022
+cd "$(dirname "$0")"
 step() { echo "=== $(date "+%F %T") $*"; /usr/bin/time -f "    %e s, peak %M KB" nice python3 "$@"; }
 step chars.py m100
 step stables.py

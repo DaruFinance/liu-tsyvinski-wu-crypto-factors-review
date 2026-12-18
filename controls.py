@@ -9,9 +9,10 @@ Universes: full $1M universe, and the tradable universe (traded that day on Bina
 Everything else (weights, returns, weeks) is the real data, so power reflects the real noise the paper's tests faced.
 """
 import os, numpy as np, pandas as pd
+from paths import DATA, HERE
 from replicate_windows import WINDOWS, ret_end
 
-P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/controls'; os.makedirs(R, exist_ok=True)
+P = f'{DATA}/panel'; R = f'{HERE}/results/controls'; os.makedirs(R, exist_ok=True)
 N_PLACEBO, N_POWER = 500, 200
 DELTAS = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.04]
 from universe import drop_stables_oos

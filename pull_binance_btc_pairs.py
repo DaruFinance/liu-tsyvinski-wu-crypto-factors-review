@@ -1,7 +1,8 @@
 """Daily spot klines of every BTC-quoted Binance pair (delisted included) from the public archive. One connection, resumable."""
 import io, os, re, sys, time, zipfile, requests, pandas as pd
+from paths import DATA
 import xml.etree.ElementTree as ET
-OUT = '/mnt/f/ltw_2022/binance_spot_btc_1d'; os.makedirs(OUT, exist_ok=True)
+OUT = f'{DATA}/binance_spot_btc_1d'; os.makedirs(OUT, exist_ok=True)
 LIST = 'https://s3-ap-northeast-1.amazonaws.com/data.binance.vision'; DL = 'https://data.binance.vision/'
 NS = '{http://s3.amazonaws.com/doc/2006-03-01/}'; S = requests.Session()
 def get(u, **q):

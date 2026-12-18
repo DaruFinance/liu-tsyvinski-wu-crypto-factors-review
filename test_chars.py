@@ -1,9 +1,10 @@
 """Check chars.py against direct computations on random coin-weeks."""
 import numpy as np, pandas as pd
-P = '/mnt/f/ltw_2022/panel'
+from paths import DATA
+P = f'{DATA}/panel'
 w = pd.read_parquet(f'{P}/weekly_last.parquet'); d = pd.read_parquet(f'{P}/daily_clean.parquet'); wk = pd.read_parquet(f'{P}/weeks.parquet')
 cm = pd.read_parquet(f'{P}/cmkt_daily.parquet').set_index('date').cmkt_d
-rf = pd.read_parquet('/mnt/f/ltw_2022/ref/rf_daily.parquet').set_index('date').rf.reindex(cm.index).ffill().fillna(0) * 252 / 365
+rf = pd.read_parquet(f'{DATA}/ref/rf_daily.parquet').set_index('date').rf.reindex(cm.index).ffill().fillna(0) * 252 / 365
 x = cm - rf
 # 1) week calendar
 c = wk.assign(y=wk.week_end.dt.year)

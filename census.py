@@ -1,6 +1,7 @@
 """Session 1 census + session 2 coverage, from whatever batches exist so far."""
 import duckdb, json, glob
-B = '/mnt/f/ltw_2022/coingecko'; n = len(glob.glob(f'{B}/status/*.json'))
+from paths import DATA
+B = f'{DATA}/coingecko'; n = len(glob.glob(f'{B}/status/*.json'))
 st = [s for f in glob.glob(f'{B}/status/*.json') for s in json.load(open(f))]
 L = json.load(open(f'{B}/coin_lists.json')); N = len({c['id'] for s in ('active', 'inactive') for c in L[s]})
 print(f'{n} batches, {len(st)} of {N} coins, {sum(s["rows"] == 0 for s in st)} without data, {sum(s["err"] is not None for s in st)} errors')

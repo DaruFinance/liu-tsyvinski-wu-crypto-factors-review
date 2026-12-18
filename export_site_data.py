@@ -1,10 +1,11 @@
 """Chart data for the daru.finance review page, from results/ only. Writes one JSON into the site worktree's data/ dir."""
-import json, sys, numpy as np, pandas as pd
+import json, os, sys, numpy as np, pandas as pd
+from paths import DATA, HERE
 from replicate_windows import WINDOWS, window
 from analysis import tstat
 
-R = '/home/daru/research_reviews/ltw_2022/results'; P = '/mnt/f/ltw_2022/panel'
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/daru/daru-finance-site/data/research-review/ltw-crypto-factors.json'
+R = f'{HERE}/results'; P = f'{DATA}/panel'
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/daru-finance-site/data/research-review/ltw-crypto-factors.json')
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t').week_end
 ret_end = wk.shift(-1)
 r4 = lambda x: None if pd.isna(x) else round(float(x), 5)

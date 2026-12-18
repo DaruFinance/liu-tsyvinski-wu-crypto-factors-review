@@ -2,12 +2,13 @@
 short-Bitcoin version, each for: draft window (2014-2018), JF window (2014 - Jul 2020) and out of sample (Aug 2020 - Nov 2026).
 Writes CSVs + one markdown report to results/<tag>/."""
 import os, sys, numpy as np, pandas as pd
+from paths import DATA, HERE
 from analysis import *
 
-P = os.environ.get('LTW_PANEL', '/mnt/f/ltw_2022/panel')
+P = os.environ.get('LTW_PANEL', f'{DATA}/panel')
 DELIST = sys.argv[1] if len(sys.argv) > 1 else 'last'
 TAG = sys.argv[2] if len(sys.argv) > 2 else f'main_{DELIST}'
-R = f'/home/daru/research_reviews/ltw_2022/results/{TAG}'; os.makedirs(R, exist_ok=True)
+R = f'{HERE}/results/{TAG}'; os.makedirs(R, exist_ok=True)
 from universe import drop_stables_oos
 w = drop_stables_oos(pd.read_parquet(f'{P}/weekly_{DELIST}.parquet')); wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
 from replicate_windows import WINDOWS, window, ret_end

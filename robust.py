@@ -1,13 +1,14 @@
 """Luck test + robustness for the nine headline strategies, per window. Writes results/robust/*.csv and a markdown summary."""
 import os, sys, numpy as np, pandas as pd
+from paths import DATA, HERE
 from analysis import sort_portfolios, tstat, CHARS, TEN as NINE
 from replicate_windows import WINDOWS, window
 import mt
 
-P = '/mnt/f/ltw_2022/panel'; R = '/home/daru/research_reviews/ltw_2022/results/robust'; os.makedirs(R, exist_ok=True)
+P = f'{DATA}/panel'; R = f'{HERE}/results/robust'; os.makedirs(R, exist_ok=True)
 from universe import drop_stables_oos
 w_raw = pd.read_parquet(f'{P}/weekly_last.parquet'); w = drop_stables_oos(w_raw); wm = drop_stables_oos(pd.read_parquet(f'{P}/weekly_m100.parquet'))
-STABLES = set(open('/home/daru/research_reviews/ltw_2022/stablecoins.txt').read().split())
+STABLES = set(open(f'{HERE}/stablecoins.txt').read().split())
 wk = pd.read_parquet(f'{P}/weeks.parquet').set_index('t')
 def winsor_ret(d):
     """Clip next-week returns at the 1st/99th percentile of the universe each week (the paper does NOT do this)."""
